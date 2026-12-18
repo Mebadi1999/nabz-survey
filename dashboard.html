@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>داشبورد پیش‌آزمون نبض</title>
+<style>
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#edf2f4);--mute:light-dark(#56636c,#9db0bb);--panel:light-dark(#e3ecf0,#18262d);--rule:light-dark(#d3dde2,#2b3b43);--acc:light-dark(#2e6f8e,#83bedc);--on:light-dark(#ffffff,#0b1820);--red:#e3120b;--good:#0aac23;--warn:#f18a59;--crit:#dc3c3d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Vazirmatn,Tahoma,"Segoe UI",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+.top{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw);display:flex;align-items:flex-start;gap:14px}
+.tab{background:var(--red);color:#fff;font-weight:800;font-size:16px;line-height:1;padding:12px 14px 10px;border-radius:0 0 8px 8px}
+.brand{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.brand b{color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:4px max(16px,4vw) 64px}
+.kick{margin:28px 0 4px;font-size:14px;color:var(--mute)}
+h1{margin:0 0 10px;font-size:clamp(28px,6vw,44px);line-height:1.2;font-weight:800}
+h2{margin:0 0 8px;font-size:clamp(21px,4.4vw,27px);line-height:1.35;font-weight:800}
+.lead{margin:0 0 10px;font-size:17px}
+.note{font-size:14px;color:var(--mute);margin:6px 0}
+.big{margin:0;font-size:clamp(64px,15vw,104px);font-weight:800;line-height:1.05}
+.btn{min-height:46px;padding:0 20px;border:1px solid var(--acc);border-radius:12px;background:var(--acc);color:var(--on);font-weight:700;cursor:pointer}
+.btn.g{background:transparent;color:var(--acc)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fld{display:grid;gap:6px;max-width:420px;margin:16px 0}
+.fld input{height:48px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px;direction:ltr}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+section{padding:26px 0;border-top:1px solid var(--rule)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;border-top:0}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:44px;align-items:end}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--panel);border-radius:12px;padding:12px 14px}
+.stat p{margin:0;font-size:14px;color:var(--mute)}
+.stat b{display:block;font-size:28px;line-height:1.35}
+.stat small{font-size:13px;color:var(--mute)}
+.strip{position:relative;margin:18px 0 6px}
+.dots{position:relative}
+.dots i{position:absolute;width:10px;height:10px;margin-inline-start:-5px;border-radius:50%;background:var(--ink)}
+.zones{display:flex;gap:2px;height:12px}
+.zones i{border-radius:3px}
+.ticks{position:relative;height:22px}
+.ticks span{position:absolute;top:4px;font-size:13px;color:var(--mute);white-space:nowrap}
+.br{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--rule);font-size:15px}
+.br .t{height:12px;background:var(--panel);border-radius:6px;overflow:hidden}
+.br .t i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.br small{display:block;font-size:13px;color:var(--mute)}
+.br .v{text-align:end}
+.yc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;height:180px;border-bottom:2px solid var(--rule);margin-top:14px;max-width:560px}
+.yc div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.yc i{display:block;width:min(64px,70%);background:var(--acc);border-radius:4px 4px 0 0}
+.ycl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px;text-align:center;font-size:13px;color:var(--mute);max-width:560px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 44px}
+.m{direction:ltr;unicode-bidi:isolate;font-family:"Times New Roman",Georgia,serif;font-style:italic}
+@media(max-width:600px){.br{grid-template-columns:minmax(0,1fr) 6em}.br .t{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<header><div class="top"><span class="tab">نبض</span><p class="brand"><b>داشبورد پیش‌آزمون</b> · فقط برای تیم پژوهش</p></div></header>
+<main id="main"><p class="kick">در حال بارگذاری…</p></main>
+<script src="config.js"></script>
+<script>
+{
+const OPT={"D04":["کارشناس","سرپرست یا مدیر میانی","مدیر ارشد"],"D05":["فنی و مهندسی","محصول و طراحی","فروش و بازاریابی","پشتیبانی و عملیات","مالی و اداری و منابع انسانی","سایر"]};
+const FA='۰۱۲۳۴۵۶۷۸۹';
+const fa=(n,d)=>{if(n==null||Number.isNaN(n))return '—';const s=d==null?String(n):Number(n).toFixed(d);return s.replace(/\d/g,c=>FA[c]).replace('.','٫').replace('-','−')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const EP=window.NABZ_ENDPOINT||'';
+const KK='nabz-dash-key',MINC=5;
+const MAP=['BAT-23','گویه‌ی روند','هزینه','محرک‌های شغلی','فشار اقتصادی','پرسش سه‌زمانه','مواجهه','K10','سپرها','زمینه‌ای'];
+const DIMS=[['EX','خستگی',3.31],['MD','فاصله‌ی ذهنی',3.10],['CI','آسیب شناختی',3.10],['EI','آسیب هیجانی',2.90]];
+const EL=['پایه','غیرمستقیم','مستقیم'];
+let H=[],R=[],inc=false;
+const num=v=>v===''||v==null||Number.isNaN(+v)?null:+v;
+const mean=a=>{a=a.filter(x=>x!=null);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
+const med=a=>{a=a.filter(x=>x!=null&&x>0).sort((x,y)=>x-y);if(!a.length)return null;const k=a.length>>1;return a.length%2?a[k]:(a[k-1]+a[k])/2};
+const share=(a,f)=>{a=a.filter(x=>x!=null);return {n:a.length,k:a.filter(f).length,p:a.length?a.filter(f).length/a.length:null}};
+function wilson(k,n){if(!n)return [null,null];const z=1.96,p=k/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return [Math.max(0,c-h),Math.min(1,c+h)]}
+const pct=p=>p==null?'—':fa(p*100,0)+'٪';
+const pc=x=>(x-1)/4*100;
+const sec=s=>s==null?'—':s<60?`${fa(Math.round(s))} ثانیه`:`${fa(s/60,1)} دقیقه`;
+function getRows(){const out=R.map(r=>Object.fromEntries(H.map((h,i)=>[h,r[i]])));return inc?out:out.filter(o=>String(o.test)!=='1')}
+function vLogin(msg){
+ return `<p class="kick">داشبورد پیش‌آزمون</p><h1>ورود</h1><p class="lead">پاسخ‌ها در گوگل‌شیت خودت می‌ماند. این صفحه فقط با کلیدی که در Apps Script ساخته‌ای آن‌ها را می‌خواند و کلید را جایی نمی‌فرستد جز همان اسکریپت.</p>
+ <form id="lf"><label class="fld"><span>کلید داشبورد</span><input id="key" type="password" autocomplete="off" spellcheck="false"></label><label class="chk"><input type="checkbox" id="rem" checked>کلید روی همین دستگاه بماند</label><div class="acts"><button class="btn" type="submit">ورود</button></div></form>
+ ${msg?`<p class="note" role="alert">${msg}</p>`:''}${EP?'':'<p class="note">نشانی Apps Script هنوز در config.js تنظیم نشده است.</p>'}`;
+}
+function login(msg){$('#main').innerHTML=vLogin(msg);$('#key')?.focus()}
+async function load(key,rem){
+ if(!EP){login('نشانی Apps Script هنوز تنظیم نشده.');return}
+ $('#main').innerHTML='<p class="kick">در حال خواندن پاسخ‌ها…</p>';
+ try{const r=await fetch(EP,{method:'POST',body:JSON.stringify({action:'read',key})});const j=await r.json();
+  if(!j.ok){try{localStorage.removeItem(KK)}catch(e){}login(j.error==='key'?'کلید درست نیست.':'خطا: '+esc(j.error||''));return}
+  H=j.header||[];R=j.rows||[];if(rem){try{localStorage.setItem(KK,key)}catch(e){}}dash()}
+ catch(e){login('اتصال برقرار نشد. اینترنت را بررسی کن و دوباره بزن.')}
+}
+const bar=(label,sub,p,val,w)=>`<div class="br"><span>${label}${sub?`<small>${sub}</small>`:''}</span><span class="t"><i style="width:${p==null?0:Math.max(0,Math.min(100,w??p*100)).toFixed(1)}%"></i></span><span class="v">${val}</span></div>`;
+const small=n=>`کمتر از ${fa(MINC)} پاسخ`;
+const kvr=(label,sub,val)=>`<div class="br"><span>${label}${sub?`<small>${sub}</small>`:''}</span><span></span><span class="v">${val}</span></div>`;
+function dash(){
+ const D=getRows(),n=D.length;
+ const bat=D.map(o=>num(o.S_BAT23));
+ const red=share(bat,x=>x>=3.02),risk=share(bat,x=>x>=2.59),ci=wilson(red.k,red.n);
+ const tot=D.map(o=>num(o.secs));
+ const eD=share(D.map(o=>num(o.E)),x=>x===2);
+ const last=D.map(o=>o.received_at).filter(Boolean).sort().pop();
+ const head=`<section class="hero"><div><p class="kick">داشبورد پیش‌آزمون · ${fa(n)} پاسخ${last?` · آخرین: ${esc(new Date(last).toLocaleDateString('fa-IR'))}`:''}</p>
+  <h1>${red.n?`${pct(red.p)} از پاسخ‌گوها از مرز فرسودگی شدید BAT بالاترند`:'هنوز پاسخی ثبت نشده'}</h1>${red.n?`<p class="big">${pct(red.p)}</p><p class="note">${fa(red.k)} نفر از ${fa(red.n)}. بازه‌ی اطمینان ۹۵٪ (ویلسون): ${pct(ci[0])} تا ${pct(ci[1])}. مرز: BAT-23 از ۳٫۰۲. مرز ایرانی هنوز ساخته نشده.</p>`:''}
+  <div class="acts"><label class="chk"><input type="checkbox" id="inc"${inc?' checked':''}>پاسخ‌های آزمایشی هم حساب شود</label><button class="btn g" id="ref" type="button">به‌روزرسانی</button><button class="btn g" id="dl" type="button">دانلود CSV</button><button class="btn g" id="out" type="button">خروج</button></div></div>
+  <div class="stats"><div class="stat"><p>پاسخ‌ها</p><b>${fa(n)}</b><small>${inc?'با پاسخ‌های آزمایشی':'بدون پاسخ‌های آزمایشی'}</small></div><div class="stat"><p>در معرض خطر</p><b>${pct(risk.p)}</b><small>BAT-23 از ۲٫۵۹</small></div><div class="stat"><p>میانگین BAT-23</p><b>${fa(mean(bat),2)}</b><small>مقیاس ۱ تا ۵</small></div><div class="stat"><p>میانه‌ی زمان پاسخ</p><b>${sec(med(tot))}</b><small>زمان فعال</small></div><div class="stat"><p>مواجهه‌ی مستقیم</p><b>${pct(eD.p)}</b><small>E برابر ۲</small></div></div></section>`;
+ // dot strip
+ const bins={};const dots=bat.filter(x=>x!=null).map(x=>{const b=Math.round(x*20)/20;bins[b]=(bins[b]||0)+1;return [x,bins[b]-1]});
+ const mh=Math.max(1,...Object.values(bins));
+ const zones=[[1.59/4,'--good'],[.43/4,'--warn'],[1.98/4,'--crit']].map(([w,c])=>`<i style="flex:${(w*100).toFixed(2)};background:var(${c})"></i>`).join('');
+ const ticks=[[1,'۱','none'],[2.59,'۲٫۵۹','translateX(50%)'],[3.02,'۳٫۰۲','translateX(50%)'],[5,'۵','translateX(100%)']].map(([x,l,t])=>`<span style="inset-inline-start:${pc(x)}%;transform:${t}">${l}</span>`).join('');
+ const strip=`<section><h2>هر نقطه یک پاسخ‌گو</h2><p class="note">نمره‌ی BAT-23 روی مقیاس ۱ تا ۵. سبز کم‌خطر، نارنجی در معرض خطر، قرمز بالاتر از مرز فرسودگی شدید.</p><div class="strip" role="img" aria-label="پراکندگی نمره‌ی BAT-23 برای ${fa(dots.length)} پاسخ‌گو"><div class="dots" style="height:${mh*12+4}px">${dots.map(([x,k])=>`<i style="inset-inline-start:${pc(x)}%;bottom:${k*12}px" title="${fa(x,2)}"></i>`).join('')}</div><div class="zones">${zones}</div><div class="ticks">${ticks}</div></div></section>`;
+ // rules
+ const rl=[['قاعده‌ی اصلی: BAT-23 قرمز','از ۳٫۰۲',share(bat,x=>x>=3.02)],['در معرض خطر','BAT-23 از ۲٫۵۹',risk],['BAT-12 قرمز','از ۲٫۹۶',share(D.map(o=>num(o.S_BAT12)),x=>x>=2.96)],['فرسودگی هسته‌ای','خستگی و فاصله‌ی ذهنی هر دو قرمز',share(D.map(o=>num(o.core)),x=>x===1)],['قاعده‌ی مک‌کینزی','میانگین چهار بُعد بالای ۳',share(D.map(o=>{const v=DIMS.map(d=>num(o['S_'+d[0]]));return v.every(x=>x!=null)?mean(v):null}),x=>x>3)]];
+ const rules=`<section><h2>قاعده‌ی شمارش، نرخ را عوض می‌کند</h2><p class="note">نرخ اصلی فقط با قاعده‌ی اول ساخته می‌شود؛ بقیه برای مقایسه است.</p>${rl.map(([a,b,s])=>bar(a,b,s.p,`${pct(s.p)} <small>از ${fa(s.n)}</small>`)).join('')}</section>`;
+ const dims=`<section><h2>چهار بُعد</h2><p class="note">طول نوار، میانگین روی مقیاس ۱ تا ۵ است. سهم قرمز هر بُعد کنار آن آمده.</p>${DIMS.map(([k,l,r])=>{const v=D.map(o=>num(o['S_'+k])),m=mean(v),s=share(v,x=>x>=r);return bar(l,`قرمز از ${fa(r,2)}`,m==null?null:1,`${fa(m,2)} <small>قرمز ${pct(s.p)}</small>`,m==null?0:pc(m))}).join('')}<p class="note">آلفای «فاصله‌ی ذهنی» در نسخه‌ی فارسی ۰٫۴۵ است؛ این ردیف را با احتیاط بخوان.</p></section>`;
+ // exposure
+ const ex=`<section><h2>فرسودگی به تفکیک مواجهه</h2><p class="note">سهم قرمز در هر سطح E. گروه کمتر از ${fa(MINC)} نفر نشان داده نمی‌شود. این مقایسه‌ی خام است؛ AF از مدل تعدیل‌شده می‌آید.</p>${[0,1,2].map(e=>{const g=D.filter(o=>num(o.E)===e),s=share(g.map(o=>num(o.B)),x=>x===1);return s.n<MINC?bar(EL[e],`${fa(s.n)} نفر`,null,small()):bar(EL[e],`${fa(s.n)} نفر`,s.p,pct(s.p))}).join('')}</section>`;
+ // time
+ const tm=[...Array(10)].map((_,i)=>med(D.map(o=>num(o['secs_b'+(i+1)]))));const tmx=Math.max(1,...tm.filter(x=>x!=null));
+ const time=`<section><h2>زمان پاسخ هر بلوک</h2><p class="note">میانه‌ی زمان فعال. بلوک‌های طولانی که «ماژول»‌اند، اولین نامزد کوتاه شدن‌اند.</p>${tm.map((t,i)=>bar(`${fa(i+1)}. ${MAP[i]}`,'',t==null?null:t/tmx,sec(t))).join('')}</section>`;
+ // theta
+ const full=D.filter(o=>num(o.Y_t0)!=null&&num(o.Y_t2)!=null);
+ const ys=['Y_t0','Y_t1','Y_t2'].map(k=>mean(full.map(o=>num(o[k]))));
+ const th=`<section><h2>حال در سه زمان</h2><p class="note">میانگین BAT4 برای ${fa(full.length)} نفری که هم نوروز ۱۴۰۴ و هم امروز را پاسخ داده‌اند. تفاوت گروه‌های مواجهه از مدل اثر ثابت فرد می‌آید، نه از این نمودار.</p>${full.length<MINC?`<p class="lead">${small()}.</p>`:`<div class="yc" role="img" aria-label="میانگین BAT4 در سه زمان">${ys.map(y=>`<div><b>${fa(y,2)}</b><i style="height:${y==null?0:Math.max(3,(y-1)/4*140)}px"></i></div>`).join('')}</div><div class="ycl"><span>نوروز ۱۴۰۴</span><span>یک ماه پس از آخرین رویداد</span><span>اکنون</span></div>`}</section>`;
+ // cost inputs
+ const b1=D.filter(o=>num(o.B)===1),b0=D.filter(o=>num(o.B)===0),okc=b1.length>=MINC&&b0.length>=MINC;
+ const dA=okc?mean(b1.map(o=>num(o.A_4w)))-mean(b0.map(o=>num(o.A_4w))):null;
+ const dP=okc?(mean(b0.map(o=>num(o.C05)))-mean(b1.map(o=>num(o.C05))))/10:null;
+ const i1=share(b1.map(o=>num(o.intent)),x=>x===1),i0=share(b0.map(o=>num(o.intent)),x=>x===1);
+ const rr=okc&&i0.p?i1.p/i0.p:null;
+ const cost=`<section><h2>ورودی‌های هزینه از داده</h2><p class="note">فرسوده ${fa(b1.length)} نفر، غیرفرسوده ${fa(b0.length)} نفر. هر گروه دست‌کم ${fa(MINC)} نفر لازم دارد. عددها خام‌اند، بدون تعدیل سن، جنس، نقش و قرارداد.</p>
+  ${kvr('ΔA، غیبت اضافه','روز در ۴ هفته؛ سالانه × k',dA==null?'—':fa(dA,2))}${kvr('ΔP، افت کارایی','تفاوت C05 ÷ ۱۰',dP==null?'—':fa(dP,3))}${kvr('RR_T، نسبت قصد جدی ترک',`فرسوده ${pct(i1.p)}، غیرفرسوده ${pct(i0.p)}`,rr==null?'—':fa(rr,2))}</section>`;
+ // groups
+ const grp=(key,label)=>{const opts=OPT[key]||[];return `<h3>${label}</h3>${opts.map((o,i)=>{const g=D.filter(x=>num(x[key])===i+1),s=share(g.map(x=>num(x.B)),y=>y===1);return s.n<MINC?bar(esc(o),`${fa(s.n)} نفر`,null,small()):bar(esc(o),`${fa(s.n)} نفر`,s.p,pct(s.p))}).join('')}`};
+ const groups=`<section><h2>سهم قرمز در گروه‌ها</h2><p class="note">گروه کمتر از ${fa(MINC)} نفر پنهان می‌ماند تا هیچ فردی شناسایی نشود.</p><div class="grid2"><div>${grp('D04','نقش')}</div><div>${grp('D05','حوزه‌ی کار')}</div></div></section>`;
+ const kv=D.map(o=>num(o.K10_sum)).filter(x=>x!=null);
+ const kb=[['کم','۱۰ تا ۱۵',x=>x<=15],['متوسط','۱۶ تا ۲۱',x=>x>15&&x<=21],['بالا','۲۲ تا ۲۹',x=>x>21&&x<=29],['خیلی بالا','۳۰ و بیشتر',x=>x>=30]];
+ const k10=`<section><h2>پریشانی روانی، K10</h2><p class="note">فقط پاسخ‌های کامل (${fa(kv.length)} نفر). K10 در مدل اصلی نیست؛ برای ارجاع و تحلیل حساسیت است.</p>${kv.length<MINC?`<p class="lead">${small()}.</p>`:kb.map(([l,r,f])=>{const k=kv.filter(f).length;return bar(l,r,k/kv.length,`${pct(k/kv.length)} <small>${fa(k)} نفر</small>`)}).join('')}</section>`;
+ const foot=`<section><p class="note">داده از برگه‌ی «responses» گوگل‌شیت خودت خوانده می‌شود. نام، ایمیل و IP ثبت نمی‌شود. پاسخ‌هایی که با نشانی #test فرستاده شده‌اند «آزمایشی» حساب می‌شوند.</p></section>`;
+ $('#main').innerHTML=head+(n?strip+rules+dims+ex+time+th+cost+groups+k10:'')+foot;
+}
+function csv(){const q=v=>{const s=v==null?'':String(v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};return [H,...R].map(r=>r.map(q).join(',')).join('\n')}
+document.addEventListener('submit',e=>{if(e.target.id==='lf'){e.preventDefault();const k=$('#key').value.trim();if(k)load(k,$('#rem').checked)}});
+document.addEventListener('change',e=>{if(e.target.id==='inc'){inc=e.target.checked;dash()}});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='ref'){let k='';try{k=localStorage.getItem(KK)||''}catch(x){}k?load(k,true):login()}
+ if(t.id==='out'){try{localStorage.removeItem(KK)}catch(x){}H=[];R=[];login('خارج شدی.')}
+ if(t.id==='dl'){const b=new Blob(['\ufeff'+csv()],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='nabz-responses.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+});
+let saved='';try{saved=localStorage.getItem(KK)||''}catch(e){}
+saved?load(saved,true):login();
+}
+</script>
+</body>
+</html>

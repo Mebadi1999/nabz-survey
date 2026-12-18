@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پرسشنامه‌ی کارکنان نبض</title>
+<style>
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#edf2f4);--mute:light-dark(#56636c,#9db0bb);--panel:light-dark(#e3ecf0,#18262d);--rule:light-dark(#d3dde2,#2b3b43);--acc:light-dark(#2e6f8e,#83bedc);--on:light-dark(#ffffff,#0b1820);--red:#e3120b;--good:#0aac23;--warn:#f18a59;--crit:#dc3c3d;--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-padding-bottom:100px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Vazirmatn,Tahoma,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+a{color:var(--acc)}
+.top{max-width:1000px;margin:0 auto;padding:0 max(16px,4vw);display:flex;align-items:flex-start;gap:14px}
+.tab{background:var(--red);color:#fff;font-weight:800;font-size:16px;line-height:1;padding:12px 14px 10px;border-radius:0 0 8px 8px}
+.brand{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.brand b{color:var(--ink)}
+.bar{height:4px;background:var(--panel);margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+main{max-width:760px;margin:0 auto;padding:4px max(16px,4vw) 120px}
+body[data-scr="12"] main{max-width:1000px}
+.kick{margin:28px 0 4px;font-size:14px;color:var(--mute)}
+h1{margin:0 0 14px;font-size:clamp(30px,6.5vw,46px);line-height:1.2;font-weight:800}
+h2{margin:0 0 8px;font-size:clamp(22px,4.6vw,28px);line-height:1.35;font-weight:800}
+h3{margin:24px 0 4px;font-size:19px;line-height:1.4}
+.lead{margin:0 0 10px;font-size:17px}
+.note{font-size:14px;color:var(--mute);margin:6px 0}
+.q{padding:18px 0;border-top:1px solid var(--rule)}
+.qt{margin:0;font-size:17px}
+.code{display:inline-block;margin-inline-end:8px;font-size:13px;font-weight:700;color:var(--acc);unicode-bidi:isolate}
+.opts{display:grid;gap:6px;margin-top:12px}
+.row{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.nums{grid-template-columns:repeat(auto-fill,minmax(40px,1fr))}
+.o{min-height:48px;padding:6px 4px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);font-size:14px;line-height:1.35;cursor:pointer}
+.col .o{text-align:start;padding:9px 14px;font-size:16px}
+.o:hover{border-color:var(--acc)}
+.o[aria-checked=true]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.anch{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:13px;color:var(--mute)}
+.num{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.num input{width:100px;height:48px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);text-align:center;font-size:18px}
+.st{width:48px;height:48px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);font-size:22px;line-height:1;cursor:pointer}
+.unit{font-size:14px;color:var(--mute)}
+.bad{border-color:var(--crit)!important}
+.grp{margin-top:22px}
+.off{display:none}
+.tl{list-style:none;margin:18px 0 14px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tl li{position:relative;padding:24px 4px 0;text-align:center;font-size:13px;line-height:1.45}
+.tl li::before{content:"";position:absolute;top:7px;inset-inline:0;height:2px;background:var(--rule)}
+.tl li::after{content:"";position:absolute;top:1px;inset-inline-start:calc(50% - 7px);width:14px;height:14px;border-radius:50%;border:2px solid var(--acc);background:var(--bg)}
+.tl li.e::after{background:var(--acc)}
+.tl b{display:block;font-size:14px}
+.tl span{color:var(--mute)}
+@media(max-width:560px){.tl{grid-template-columns:minmax(0,1fr)}.tl li{text-align:start;padding:0 0 12px;padding-inline-start:30px}.tl li::before{top:0;bottom:0;inset-inline-start:6px;inset-inline-end:auto;width:2px;height:auto}.tl li::after{top:6px;inset-inline-start:0}.tl b{display:inline;margin-inline-end:8px}}
+.ev{border:0;border-top:1px solid var(--rule);margin:0;padding:18px 0 10px;min-width:0}
+.ev legend{float:inline-start;width:100%;padding:0;margin-bottom:6px;font-weight:800;font-size:18px}
+.ev legend small{margin-inline-start:8px;font-weight:400;font-size:14px;color:var(--mute)}
+.ck{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:9px 6px;border-radius:8px;cursor:pointer;clear:both}
+.ck:hover{background:var(--panel)}
+.ck input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--acc)}
+.ck.x{color:var(--mute)}
+.ok{display:flex;gap:12px;align-items:flex-start;margin:18px 0;padding:14px 16px;border:2px solid var(--acc);border-radius:12px;font-weight:700;cursor:pointer}
+.ok input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--acc)}
+.pnl{background:var(--panel);border-radius:14px;padding:16px 18px;margin:18px 0}
+.pnl p{margin:0 0 8px}
+.lnk{background:none;border:0;padding:8px 0;min-height:44px;color:var(--acc);text-decoration:underline;text-align:start;cursor:pointer}
+.map{display:grid;gap:4px;margin:12px 0 10px}
+.map div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14px}
+.map em{font-style:normal;color:var(--mute);font-size:13px}
+.map .tr{height:10px}
+.map .tr i{display:block;height:100%;border-radius:5px;background:var(--acc)}
+.map .md .tr i{background:color-mix(in srgb,var(--acc) 40%,var(--panel))}
+.help{background:var(--panel);border-radius:14px;padding:16px 18px;margin:18px 0}
+.help p{margin:0 0 6px}
+.help ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px}
+.help a{font-size:26px;font-weight:800;text-decoration:none;margin-inline-end:8px}
+.ft{position:fixed;inset-inline:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--rule);padding:10px max(16px,4vw)}
+.ft[hidden]{display:none}
+.ft .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.mid{flex:1;background:none;border:0;min-height:44px;font-size:14px;color:var(--mute);cursor:pointer}
+.mid:disabled{cursor:default}
+.btn{min-height:48px;padding:0 22px;border:1px solid var(--acc);border-radius:12px;background:var(--acc);color:var(--on);font-weight:700;cursor:pointer}
+.btn.g{background:transparent;color:var(--acc)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.res section{padding:26px 0;border-top:1px solid var(--rule)}
+.res section:first-of-type{border-top:0}
+.links{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px}
+.links a{flex:none;padding:8px 14px;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:14px}
+.smp{background:var(--panel);border-radius:14px;padding:14px 18px;margin:16px 0 0}
+.smp p{margin:0 0 6px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media(min-width:820px){.hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px;align-items:end}}
+.big{margin:0;font-size:clamp(64px,16vw,104px);font-weight:800;line-height:1.05}
+.scale{position:relative;margin:14px 0 4px;padding:14px 0 30px}
+.zones{display:flex;gap:2px;height:12px}
+.zones i,.z i{border-radius:3px}
+.mk{position:absolute;top:4px;width:4px;height:32px;margin-inline-start:-2px;background:var(--ink);border-radius:2px}
+.ticks span{position:absolute;bottom:0;font-size:13px;color:var(--mute);white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--panel);border-radius:12px;padding:12px 14px}
+.stat p{margin:0;font-size:14px;color:var(--mute)}
+.stat b{display:block;font-size:30px;line-height:1.35}
+.stat small{font-size:13px;color:var(--mute)}
+.d{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--rule)}
+.d .z{grid-column:1/-1;position:relative;display:flex;gap:2px;height:10px;margin:10px 0 6px}
+.d .z b{position:absolute;top:-7px;width:4px;height:24px;margin-inline-start:-2px;background:var(--ink);border-radius:2px}
+.rules div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--rule)}
+.rules small{font-size:13px;color:var(--mute)}
+.yes,.no{align-self:start;padding:2px 12px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}
+.yes{background:var(--ink);color:var(--bg)}
+.no{border:1px solid var(--rule);color:var(--mute)}
+.f{direction:ltr;text-align:left;unicode-bidi:isolate;overflow-x:auto;white-space:nowrap;background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0;font:italic 18px/1.7 "Times New Roman",Georgia,serif}
+.m{direction:ltr;unicode-bidi:isolate;font-family:"Times New Roman",Georgia,serif;font-style:italic}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px;border-top:1px solid var(--rule);text-align:start;vertical-align:top}
+th{border-top:0;font-size:13px;font-weight:700;color:var(--mute)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 20px;margin-top:8px;font-size:14px}
+.ctl div{padding:6px 0;border-top:1px solid var(--rule)}
+.yc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;height:180px;border-bottom:2px solid var(--rule);margin-top:14px}
+.yc div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.yc i{display:block;width:min(64px,70%);background:var(--acc);border-radius:4px 4px 0 0}
+.ycl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px;text-align:center;font-size:13px;color:var(--mute)}
+.cog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:12px}
+.cog fieldset{border:0;margin:0;padding:0;min-width:0}
+.cog legend{padding:0;margin-bottom:4px;font-weight:800}
+.cog label{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--rule);font-size:14px}
+.cog small{display:block;font-size:13px;color:var(--mute)}
+.cog input{width:100%;height:44px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);text-align:center;font-size:16px}
+.coout{background:var(--panel);border-radius:16px;padding:18px 20px;margin-top:18px}
+.coout p{margin:0 0 8px}
+.big2{font-size:clamp(40px,9vw,60px);font-weight:800;line-height:1.15}
+.seg{display:flex;gap:2px;height:28px;margin:14px 0 8px}
+.seg i{display:flex;align-items:center;padding-inline-start:6px;border-radius:4px;color:#fff;font-style:normal;font-size:13px;font-weight:700;overflow:hidden;white-space:nowrap}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px;font-size:14px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg span::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--c)}
+.tb{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.tb .t{height:10px;background:var(--panel);border-radius:5px;overflow:hidden}
+.tb .t i{display:block;height:100%;background:var(--acc);border-radius:5px}
+textarea{width:100%;min-height:120px;direction:ltr;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--rule);border-radius:10px;background:var(--bg);padding:10px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-scr="0">
+<header>
+<div class="top"><span class="tab">نبض</span><p class="brand"><b>پرسشنامه‌ی کارکنان</b> · نسخه‌ی آزمایشی</p></div>
+<div class="bar"><i id="pb"></i></div>
+</header>
+<main id="main"><p class="kick">در حال بارگذاری پرسشنامه…</p><noscript><p class="lead">این پرسشنامه به جاوااسکریپت نیاز دارد.</p></noscript></main>
+<nav class="ft" id="ft" aria-label="رفتن میان بلوک‌ها"></nav>
+<script src="config.js"></script>
+<script>
+{
+const QV='pilot-2026-12-18';
+const D={"bat":[["B01","هنگام کار، احساس می‌کنم از لحاظ ذهنی به شدت خسته‌ام","EX",true,true],["B02","هنگامی که به کار مشغولم برای انجام هر فعالیتی باید انرژی زیادی صرف کنم","EX",false,false],["B03","پس از یک روز کاری، بازیابی انرژی برایم دشوار است","EX",true,false],["B04","هنگام کار، از لحاظ جسمی احساس خستگی زیادی می‌کنم","EX",true,false],["B05","وقتی صبح از خواب بیدار می‌شوم، انرژی کافی برای شروع یک روز تازه‌ی کاری را ندارم","EX",false,false],["B06","دلم می‌خواهد سر کار فعال باشم اما به نوعی از عهده‌ی آن برنمی‌آیم","EX",false,false],["B07","وقتی همه‌ی نیرویم را سر کار صرف می‌کنم، به سرعت خسته می‌شوم","EX",false,false],["B08","در پایان یک روز کاری، از لحاظ ذهنی به شدت احساس خستگی و بی‌حالی دارم","EX",false,false],["B09","باید خیلی تلاش کنم تا شوق کار کردن را در خود برانگیزم","MD",true,true],["B10","هنگام انجام کار، خیلی به کارم فکر نمی‌کنم و بیشتر به صورت ماشینی و خودکار کار می‌کنم","MD",false,false],["B11","احساس بیزاری شدیدی نسبت به کارم دارم","MD",true,false],["B12","نسبت به انجام کارم بی‌تفاوت هستم","MD",false,false],["B13","نسبت به اینکه دیگران در مورد کار من چه دیدگاهی دارند، احساس بدبینی دارم","MD",true,false],["B14","هنگام کار، برای حفظ تمرکز مشکل دارم","CI",true,false],["B15","هنگام کار، انگار ذهنم قفل می‌شود","CI",false,false],["B16","هنگام کار حواسم پرت می‌شود و فراموشکار می‌شوم","CI",false,false],["B17","وقتی در حال کار هستم، نمی‌توانم دقت و تمرکز داشته باشم","CI",true,true],["B18","در کارم اشتباه می‌کنم چون ذهنم درگیر چیزهای دیگر است","CI",true,false],["B19","سر کار، احساس می‌کنم قادر به کنترل هیجان‌هایم نیستم","EI",true,false],["B20","هنگام کار واکنش‌های هیجانی‌ام آن‌چنان شدید است که انگار خودم نیستم","EI",true,false],["B21","در جریان کار، وقتی کارها آن‌طور که دلم می‌خواهد پیش نمی‌رود، ناراحت یا غمگین می‌شوم","EI",false,false],["B22","سر کار ناراحت یا غمگین می‌شوم بدون اینکه بدانم چرا","EI",false,false],["B23","هنگام کار بدون اینکه بخواهم، بیش از حد نسبت به موضوعی واکنش نشان می‌دهم","EI",true,true]],"t01":["T01","در یک ماه گذشته، چند وقت یک بار در پایان روز احساس کرده‌اید که دیگر توانی برایتان نمانده است؟",["هرگز","به‌ندرت","گاهی","اغلب","خیلی اغلب"]],"C":[["C01","در ۴ هفته‌ی گذشته (۲۸ روز)، چند روز کامل کاری را به دلیل مشکل جسمی یا روانی سر کار نرفتید؟","عدد، ۰ تا ۲۸"],["C02","در همین ۴ هفته، چند روز بخشی از روز کاری را به همین دلیل از دست دادید؟","عدد، ۰ تا ۲۸"],["C03","در یک هفته‌ی عادی، کارفرما انتظار دارد چند روز کار کنید؟","عدد، ۱ تا ۷"],["C04","از ۰ تا ۱۰، عملکرد معمول بیشتر کسانی که شغلی مثل شما دارند چقدر است؟ (۰ = بدترین، ۱۰ = بهترین)","۰ تا ۱۰"],["C05","از ۰ تا ۱۰، عملکرد کلی خودتان را در روزهایی که در ۴ هفته‌ی گذشته کار کردید چقدر می‌دانید؟","۰ تا ۱۰"],["C06","چقدر احتمال دارد در ۱۲ ماه آینده این شرکت را ترک کنید؟","خیلی کم، کم، متوسط، زیاد، خیلی زیاد"],["C07","اگر بروید، به احتمال زیاد کجا می‌روید؟","شرکت دیگری در ایران، کار آزاد، کار یا زندگی بیرون از ایران، کنار گذاشتن کار، نمی‌دانم"]],"J":[["J01","هفته‌ی گذشته روی هم چند ساعت کار کردید؟ (عدد)"],["J02","در ماه گذشته شیفت شب داشته‌اید؟ (بله، خیر)"],["J03","حجم کارم بیشتر از آن است که در زمان معمول تمام شود"],["J04","درباره‌ی اینکه کارم را چطور انجام دهم، حق انتخاب دارم"],["J05","در برابر تلاشم، قدردانی و پاداش منصفانه می‌گیرم"],["J06","وقتی کار سخت می‌شود، مدیر مستقیمم پشتیبانم است"],["J07","در ۱۲ ماه گذشته سر کار تحقیر، آزار یا رفتار توهین‌آمیز دیده‌ام"],["J08","نگرانم در ۱۲ ماه آینده کارم را از دست بدهم"]],"X":[["X01","در ۱۲ ماه گذشته، درآمد خانوار شما چقدر از افزایش هزینه‌های زندگی عقب ماند؟","اصلاً، کمی، تا حدی، زیاد، خیلی زیاد"],["X02","در ۱۲ ماه گذشته برای هزینه‌های ضروری مثل اجاره، خوراک یا درمان مشکل جدی داشته‌اید؟","هرگز، به‌ندرت، گاهی، اغلب"],["X03","کار دوم دارید؟","بله، خیر"],["X04","چقدر احتمال دارد در ۱۲ ماه آینده برای کار یا زندگی از ایران بروید؟","خیلی کم تا خیلی زیاد"],["X05","در یک روز معمول چند ساعت اخبار دنبال می‌کنید؟","کمتر از ۱، ۱ تا ۲، ۲ تا ۴، بیش از ۴"]],"R":[["R00","حوالی نوروز ۱۴۰۴ شاغل بودید؟ (بله در همین شرکت، بله جای دیگر، خیر)"],["R01 تا R05","«حوالی نوروز ۱۴۰۴، پیش از همه‌ی این رویدادها، چقدر…» + متن T01، B01، B09، B17، B23"],["R06 تا R10","«در [نقطه‌ی دوم: حدود یک ماه پس از آخرین رویداد]، چقدر…» + همان پنج متن"]],"E":[["E01","تعطیلی محل کار یا دورکاری اجباری","غیرمستقیم"],["E02","قطع یا اختلال طولانی اینترنت و ارتباطات که روی کارتان اثر گذاشت","غیرمستقیم"],["E03","اختلال جدی در رفت‌وآمد","غیرمستقیم"],["E04","از دست دادن بخشی یا همه‌ی درآمد","غیرمستقیم"],["E05","ترک موقت خانه یا شهر","غیرمستقیم"],["E06","آسیب جسمی به خودتان","مستقیم"],["E07","آسیب جدی یا از دست دادن یکی از نزدیکان (خانواده، دوست، همکار)","مستقیم"],["E08","دیدن مستقیم صحنه‌ی خشونت، انفجار یا آسیب دیدن دیگران","مستقیم"],["E09","آسیب به خانه یا محل کار","مستقیم"]],"K":[["K01","بدون دلیل مشخص احساس خستگی کرده‌اید؟"],["K02","احساس عصبی بودن کرده‌اید؟"],["K03","آن‌قدر عصبی بوده‌اید که هیچ چیز آرامتان نکند؟"],["K04","احساس ناامیدی کرده‌اید؟"],["K05","احساس بی‌قراری کرده‌اید؟"],["K06","آن‌قدر بی‌قرار بوده‌اید که نتوانید آرام بنشینید؟"],["K07","احساس افسردگی کرده‌اید؟"],["K08","احساس کرده‌اید هر کاری برایتان تلاش زیادی می‌خواهد؟"],["K09","آن‌قدر غمگین بوده‌اید که هیچ چیز حالتان را بهتر نکند؟"],["K10","احساس بی‌ارزشی کرده‌اید؟"]],"S":[["S01","کاری که انجام می‌دهم برایم معنا دارد"],["S02","با همکارانم رابطه‌ی حمایتگرانه دارم"]],"D":[["D01","سن",["زیر ۲۵","۲۵ تا ۳۴","۳۵ تا ۴۴","۴۵ تا ۵۴","۵۵ و بالاتر"]],["D02","جنسیت",["زن","مرد","ترجیح می‌دهم نگویم"]],["D03","تحصیلات",["دیپلم و پایین‌تر","کاردانی و کارشناسی","کارشناسی ارشد","دکتری"]],["D04","نقش",["کارشناس","سرپرست یا مدیر میانی","مدیر ارشد"]],["D05","حوزه‌ی کار",["فنی و مهندسی","محصول و طراحی","فروش و بازاریابی","پشتیبانی و عملیات","مالی و اداری و منابع انسانی","سایر"]],["D06","نوع قرارداد",["دائم","موقت یا پروژه‌ای","پاره‌وقت","مشاور یا آزادکار"]],["D07","سابقه در همین شرکت",["کمتر از ۱ سال","۱ تا ۳","۳ تا ۵","بیش از ۵ سال"]],["D08","شیوه‌ی کار",["حضوری","ترکیبی","دورکاری کامل"]],["D09","محل زندگی",["تهران","کرج و حومه","شهر دیگر"]]]};
+const FA='۰۱۲۳۴۵۶۷۸۹';
+const fa=(n,d)=>{if(n==null||Number.isNaN(n))return '—';const s=d==null?String(n):Number(n).toFixed(d);return s.replace(/\d/g,c=>FA[c]).replace('.','٫').replace('-','−')};
+const en=s=>String(s).trim().replace(/[۰-۹]/g,c=>FA.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,]/g,'.');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const m=s=>`<span class="m" dir="ltr">${s}</span>`;
+const sp=s=>s.split('، ');
+const strip=s=>s.replace(/\s*\([^)]*\)\s*$/,'');
+const $=s=>document.querySelector(s);
+const SC={bat:['هرگز','به‌ندرت','گاهی','اغلب','همیشه'],ag:['کاملاً مخالفم','مخالفم','نه موافق نه مخالف','موافقم','کاملاً موافقم'],k10:['هیچ‌وقت','کمی از اوقات','گاهی','بیشتر اوقات','همیشه'],lk:['خیلی کم','کم','متوسط','زیاد','خیلی زیاد'],yn:['بله','خیر']};
+const CQ=Object.fromEntries(D.C.map(r=>[r[0],r]));
+const BL=[null,
+ {k:'BAT-23',h:'تجربه‌ی شما از کار',i:'جمله‌های زیر درباره‌ی موقعیت کاری شما و تجربه‌ی شما از آن است. بگویید هر جمله چند وقت یک بار درباره‌ی شما صدق می‌کند.',q:D.bat.map(b=>({id:b[0],t:'c',x:b[1],o:SC.bat}))},
+ {k:'گویه‌ی روند',h:'یک ماه گذشته',q:[{id:'T01',t:'c',x:D.t01[1],o:D.t01[2]}]},
+ {k:'هزینه: غیبت، کارایی، ترک کار',h:'غیبت، کارایی و ماندن',q:[
+  {id:'C01',t:'n',x:CQ.C01[1],min:0,max:28,u:'روز'},
+  {id:'C02',t:'n',x:CQ.C02[1],min:0,max:28,u:'روز'},
+  {id:'C03',t:'g',x:CQ.C03[1],min:1,max:7},
+  {id:'C04',t:'g',x:CQ.C04[1],min:0,max:10,lo:'بدترین',hi:'بهترین'},
+  {id:'C05',t:'g',x:CQ.C05[1],min:0,max:10,lo:'بدترین',hi:'بهترین'},
+  {id:'C06',t:'c',x:CQ.C06[1],o:sp(CQ.C06[2])},
+  {id:'C07',t:'c',x:CQ.C07[1],o:sp(CQ.C07[2])}]},
+ {k:'محرک‌های شغلی',h:'شرایط کار',i:'برای جمله‌های J03 تا J08 بگویید چقدر موافقید.',q:[
+  {id:'J01',t:'n',x:strip(D.J[0][1]),min:0,max:120,u:'ساعت'},
+  {id:'J02',t:'c',x:strip(D.J[1][1]),o:SC.yn},
+  ...D.J.slice(2).map(r=>({id:r[0],t:'c',x:r[1],o:SC.ag}))]},
+ {k:'فشار اقتصادی و بیرونی',h:'فشار اقتصادی',q:D.X.map(r=>({id:r[0],t:'c',x:r[1],o:r[0]==='X04'?SC.lk:sp(r[2])}))},
+ {k:'پرسش سه‌زمانه',h:'سه زمان',sp:'rc'},
+ {k:'مواجهه با جنگ و سوگ جمعی',h:'رویدادهای اخیر',sp:'ev'},
+ {k:'K10',h:'حال این روزها',i:'در ۴ هفته‌ی گذشته، چقدر از اوقات…',q:D.K.map(r=>({id:r[0],t:'c',x:r[1],o:SC.k10}))},
+ {k:'سپرها',h:'معنا و همکاران',i:'بگویید چقدر با هر جمله موافقید.',q:D.S.map(r=>({id:r[0],t:'c',x:r[1],o:SC.ag}))},
+ {k:'اطلاعات زمینه‌ای',h:'درباره‌ی شما',q:D.D.map(r=>({id:r[0],t:'c',x:r[1],o:r[2]}))}];
+const B4=['B01','B09','B17','B23'];
+const BX=Object.fromEntries(D.bat.map(b=>[b[0],b[1]]));
+const T01R='در پایان روز احساس می‌کنم دیگر توانی برایم نمانده است';
+const RC={r00:{id:'R00',t:'c',x:strip(D.R[0][1]),o:['بله در همین شرکت','بله جای دیگر','خیر']},
+ t0:[{id:'R01',t:'c',x:T01R,o:D.t01[2]},...B4.map((b,i)=>({id:['R02','R03','R04','R05'][i],t:'c',x:BX[b],o:SC.bat}))],
+ t1:[{id:'R06',t:'c',x:T01R,o:D.t01[2]},...B4.map((b,i)=>({id:['R07','R08','R09','R10'][i],t:'c',x:BX[b],o:SC.bat}))]};
+const IT={};
+BL.forEach(b=>b&&b.q&&b.q.forEach(q=>IT[q.id]=q));
+[RC.r00,...RC.t0,...RC.t1].forEach(q=>IT[q.id]=q);
+const EVS=[['w1','جنگ ۱۲ روزه','خرداد ۱۴۰۴'],['w2','جنگ دوم','تاریخ: باز'],['dy','رویدادهای دی‌ماه','تاریخ: باز']];
+const DIR=['E06','E07','E08','E09'],IND=['E01','E02','E03','E04','E05'];
+const EL=['پایه','غیرمستقیم','مستقیم'];
+const TL=[['نوروز ۱۴۰۴','پیش از رویدادها',0],['جنگ ۱۲ روزه','خرداد ۱۴۰۴',1],['جنگ دوم','تاریخ: باز',1],['رویدادهای دی‌ماه','تاریخ: باز',1],['یک ماه بعد','نقطه‌ی دوم',0],['اکنون','',0]];
+const MAP=[['BAT-23',23,1],['گویه‌ی روند',1,1],['هزینه',7,1],['محرک‌های شغلی',8,0],['فشار اقتصادی',5,0],['پرسش سه‌زمانه',11,1],['مواجهه',9,1],['K10',10,1],['سپرها',2,0],['زمینه‌ای',9,1]];
+const DIMS=[['EX','خستگی',3.06,3.31],['MD','فاصله‌ی ذهنی',2.50,3.10],['CI','آسیب شناختی',2.70,3.10],['EI','آسیب هیجانی',2.10,2.90]];
+const BN={g:['سبز','کم‌خطر','--good'],o:['نارنجی','در معرض خطر','--warn'],r:['قرمز','بالاتر از مرز فرسودگی شدید','--crit']};
+const XC=['J01','J02','J03','J04','J05','J06','J07','J08','X01','X02','X03','X04','X05','S01','S02','D01','D02','D03','D04','D05','D06','D07','D08','D09'];
+const XS={J01:'ساعت کار هفته',J02:'شیفت شب',J03:'حجم کار',J04:'استقلال',J05:'پاداش منصفانه',J06:'حمایت مدیر',J07:'رفتار سمی',J08:'ناامنی شغلی',X01:'عقب‌ماندن درآمد از هزینه‌ها',X02:'مشکل هزینه‌های ضروری',X03:'کار دوم',X04:'قصد مهاجرت',X05:'ساعت اخبار در روز',S01:'معنای کار',S02:'حمایت همکاران',D01:'سن',D02:'جنسیت',D03:'تحصیلات',D04:'نقش',D05:'حوزه',D06:'قرارداد',D07:'سابقه',D08:'شیوه‌ی کار',D09:'محل زندگی'};
+const R17=(()=>{const B=[4,4,3,4,3,3,3,4,3,2,4,3,2,3,3,3,3,3,2,3,2,3,3],a={};D.bat.forEach((b,i)=>a[b[0]]=B[i]);
+ Object.assign(a,{T01:4,C01:1,C02:2,C03:5,C04:7,C05:7,C06:4,C07:3,J01:52,J02:2,J03:4,J04:3,J05:2,J06:3,J07:2,J08:4,X01:4,X02:3,X03:2,X04:4,X05:3,R00:1,R01:3,R02:3,R03:2,R04:2,R05:2,R06:4,R07:4,R08:4,R09:3,R10:3,S01:3,S02:4,D01:2,D02:3,D03:2,D04:1,D05:1,D06:1,D07:2,D08:2,D09:1});
+ [3,3,2,3,3,2,3,3,2,3].forEach((v,i)=>a[D.K[i][0]]=v);
+ return {a,ev:{w1:{E02:true},w2:{none:true},dy:{E07:true}},ord:'A'}})();
+const CO0={p:30,dA:4,dP:5,RR:1.5,p0:26,N:400,H04:60,d:22,H07:60,H08:1.5,H09:4};
+const KEY='nabz-q-site-v1';
+const S={v:1,scr:0,ok:false,a:{},ev:{w1:{},w2:{},dy:{}},ord:null,t:{},src:'self',last:0,co:{...CO0},rid:null,sent:0,sending:false,err:''};
+const ans=()=>S.src==='r17'?R17.a:S.a;
+const evs=()=>S.src==='r17'?R17.ev:S.ev;
+const ordr=()=>S.src==='r17'?R17.ord:S.ord;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+const mo=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+
+function vItem(q){
+ const v=S.a[q.id];let c='';
+ if(q.t==='c'){const row=q.o.length<=5&&q.o.every(o=>o.length<=17);
+  c=`<div class="opts ${row?'row':'col'}" style="--n:${q.o.length}" role="radiogroup" aria-labelledby="t-${q.id}">${q.o.map((o,i)=>`<button type="button" class="o" role="radio" aria-checked="${v===i+1}" data-q="${q.id}" data-v="${i+1}">${esc(o)}</button>`).join('')}</div>`}
+ else if(q.t==='g'){const ns=[];for(let n=q.min;n<=q.max;n++)ns.push(n);
+  c=`<div class="opts nums" role="radiogroup" aria-labelledby="t-${q.id}">${ns.map(n=>`<button type="button" class="o" role="radio" aria-checked="${v===n}" data-q="${q.id}" data-v="${n}">${fa(n)}</button>`).join('')}</div>${q.lo?`<div class="anch"><span>${fa(q.min)} = ${q.lo}</span><span>${fa(q.max)} = ${q.hi}</span></div>`:''}`}
+ else{c=`<div class="num"><button type="button" class="st" data-q="${q.id}" data-d="1" aria-label="یکی بیشتر">+</button><input id="in-${q.id}" data-q="${q.id}" inputmode="numeric" autocomplete="off" value="${v==null?'':fa(v)}" aria-labelledby="t-${q.id}" placeholder="—"><button type="button" class="st" data-q="${q.id}" data-d="-1" aria-label="یکی کمتر">−</button><span class="unit">${q.u}، ${fa(q.min)} تا ${fa(q.max)}</span></div>`}
+ return `<div class="q${v!=null?' done':''}" id="q-${q.id}"><p class="qt" id="t-${q.id}"><span class="code">${q.id}</span>${esc(q.x)}</p>${c}</div>`;
+}
+const vTL=()=>`<ol class="tl" aria-label="تقویم رویدادها">${TL.map(t=>`<li class="${t[2]?'e':''}"><b>${t[0]}</b>${t[1]?`<span>${t[1]}</span>`:''}</li>`).join('')}</ol>`;
+function vRecall(){
+ const g0=`<section class="grp${S.a.R00===3?' off':''}" id="g-t0"><h2>حوالی نوروز ۱۴۰۴</h2><p class="lead">حوالی نوروز ۱۴۰۴، پیش از همه‌ی این رویدادها، هر جمله چند وقت یک بار درباره‌ی شما صدق می‌کرد؟</p>${RC.t0.map(vItem).join('')}</section>`;
+ const g1=`<section class="grp" id="g-t1"><h2>حدود یک ماه پس از آخرین رویداد</h2><p class="lead">در آن روزها، هر جمله چند وقت یک بار درباره‌ی شما صدق می‌کرد؟</p><p class="note">تاریخ دقیق این نقطه هنوز در راهنما باز است.</p>${RC.t1.map(vItem).join('')}</section>`;
+ return `<p class="lead">این تقویم را در نظر داشته باشید. چند سؤال درباره‌ی حال شما در دو زمان گذشته می‌پرسیم.</p>${vTL()}${vItem(RC.r00)}${S.ord==='B'?g1+g0:g0+g1}`;
+}
+const ck=(k,c,t)=>`<label class="ck${c==='none'||c==='na'?' x':''}"><input type="checkbox" id="e-${k}-${c}" data-ev="${k}" data-c="${c}"${S.ev[k][c]?' checked':''}><span>${esc(t)}</span></label>`;
+const vEvents=()=>`<p class="lead">در هر یک از این دوره‌ها، کدام تجربه را داشتید؟ هر تعداد که درست است علامت بزنید.</p>${vTL()}${EVS.map(([k,n,dt])=>`<fieldset class="ev" id="ev-${k}"><legend>${n}<small>${dt}</small></legend>${D.E.map(e=>ck(k,e[0],e[1])).join('')}${ck(k,'none','هیچ‌کدام')}${ck(k,'na','ترجیح می‌دهم پاسخ ندهم')}</fieldset>`).join('')}`;
+function vBlock(n){const b=BL[n];
+ const body=b.sp==='rc'?vRecall():b.sp==='ev'?vEvents():b.q.map(vItem).join('');
+ return `<p class="kick">بلوک ${fa(n)} از ۱۰ · ${b.k}</p><h1>${b.h}</h1>${b.i?`<p class="lead">${b.i}</p>`:''}${body}${n===8?'<div id="k10p"></div>':''}`}
+const help=t=>`<aside class="help"><p>${t}</p><ul><li><a href="tel:1480">۱۴۸۰</a>صدای مشاور بهزیستی</li><li><a href="tel:123">۱۲۳</a>اورژانس اجتماعی</li></ul></aside>`;
+function vStart(){
+ const any=Object.keys(S.a).length>0;
+ return `<p class="kick">نسخه‌ی آزمایشی برای پیش‌آزمون</p><h1>پرسشنامه‌ی کارکنان</h1>
+ <p class="lead">این پرسشنامه حال نیروی کار را می‌سنجد: انرژی، تمرکز و تجربه‌ی شما از کار در ماه‌های اخیر.</p>
+ <p class="lead">پاسخ‌ها بی‌نام است. نام، ایمیل یا نشانی IP شما ثبت نمی‌شود و شرکت شما فقط نتیجه‌ی تجمیعی را می‌بیند، نه پاسخ هیچ فردی را.</p>
+ <p class="lead">پاسخ دادن به هر سؤال اختیاری است و می‌توانید هر سؤالی را بی‌پاسخ بگذارید.</p>
+ <label class="ok"><input type="checkbox" id="ok"${S.ok?' checked':''}><span>این توضیح را خواندم و با شرکت در پیمایش موافقم.</span></label>
+ ${any?'<p class="note">پاسخ‌های قبلی شما روی همین دستگاه نگه داشته شده و از همان‌جا ادامه می‌دهید.</p>':''}
+ <div class="pnl"><p><b>درباره‌ی این نسخه.</b> ده بلوک و ۸۵ سؤال. در پایان، پاسخ‌ها با دکمه‌ی «ارسال» بی‌نام برای تیم پژوهش «نبض» فرستاده می‌شود. زمان فعال هر بلوک هم ثبت می‌شود تا طول پرسشنامه سنجیده شود. بعد از ارسال، نتیجه‌ی خودتان را می‌بینید.</p>
+ <div class="map" aria-label="تعداد سؤال هر بلوک">${MAP.map((r,i)=>`<div class="${r[2]?'':'md'}"><span>${fa(i+1)}. ${r[0]}${r[2]?'':' <em>ماژول</em>'}</span><span class="tr"><i style="width:${r[1]/23*100}%"></i></span><span>${fa(r[1])}</span></div>`).join('')}</div>
+ <p class="note">متن نهایی رضایت از پروتکل اخلاق می‌آید. «ماژول» یعنی برای تحلیل لازم است، نه برای خود فرمول، و اگر پرسشنامه طولانی بود اول همین‌ها کوتاه می‌شوند.</p>
+ ${location.hash==='#demo'?'<button type="button" class="lnk" id="s17">دیدن صفحه‌ی نتیجه با پاسخ‌های فرضی پاسخ‌گوی ۱۷ راهنما</button>':''}</div>`;
+}
+function vEnd(){
+ const sent=!!S.sent;
+ return `<p class="kick">پایان</p><h1>سپاس از وقتی که گذاشتید</h1>
+ ${sent?`<p class="lead">پاسخ‌ها رسید. کد پاسخ شما: <span class="m">${esc(String(S.rid).slice(0,8))}</span></p>`:'<p class="lead">برای ثبت، پاسخ‌ها را بفرستید. فقط پاسخ‌ها، زمان هر بلوک و یک کد تصادفی فرستاده می‌شود.</p>'}
+ <div class="acts">${sent?'':`<button type="button" class="btn" id="send"${S.sending?' disabled':''}>${S.sending?'در حال ارسال…':'ارسال پاسخ‌ها'}</button>`}<button type="button" class="btn g" id="res">دیدن نتیجه‌ی خودم</button><button type="button" class="btn g" id="back">بازگشت به پاسخ‌ها</button></div>
+ ${S.err?`<p class="note" role="alert">ارسال نشد: ${esc(S.err)}. اتصال را بررسی کنید و دوباره بزنید. اگر باز هم نشد، در صفحه‌ی نتیجه «کپی ردیف داده» را بزنید و متن را برای تیم «نبض» بفرستید.</p>`:''}
+ ${help('اگر این روزها حالتان خوب نیست، می‌توانید با این خط‌ها صحبت کنید:')}`;
+}
+async function send(){
+ const ep=window.NABZ_ENDPOINT||'';
+ if(!ep){S.err='نشانی دریافت هنوز تنظیم نشده';render();return}
+ if(!S.rid)S.rid=crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+ S.sending=true;S.err='';render();
+ try{const [c,v]=rowPairs(),row={};c.forEach((k,i)=>row[k]=v[i]);if(/test/.test(location.hash))row.test=1;
+  const r=await fetch(ep,{method:'POST',body:JSON.stringify({qv:QV,rid:S.rid,row})});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'پاسخ نامعتبر');S.sent=Date.now()}
+ catch(e){S.err=String(e&&e.message||e).slice(0,80)}
+ S.sending=false;render();
+}
+
+const avg=ids=>{const A=ans(),v=ids.map(i=>A[i]).filter(x=>x!=null);return {m:v.length?v.reduce((a,b)=>a+b,0)/v.length:null,n:v.length,of:ids.length}};
+const band=(x,o,r)=>x==null?null:x>=r?'r':x>=o?'o':'g';
+function eLev(k){const s=evs()[k]||{};if(s.na)return 'na';if(DIR.some(c=>s[c]))return 2;if(IND.some(c=>s[c]))return 1;if(s.none)return 0;return null}
+function k10(){const A=ans(),v=D.K.map(r=>A[r[0]]).filter(x=>x!=null);return {s:v.reduce((a,b)=>a+b,0),n:v.length}}
+const k10b=s=>s<=15?'کم':s<=21?'متوسط':s<=29?'بالا':'خیلی بالا';
+function calc(){
+ const A=ans(),r={tot:avg(D.bat.map(b=>b[0])),s12:avg(D.bat.filter(b=>b[3]).map(b=>b[0])),s4:avg(B4),dim:{}};
+ DIMS.forEach(d=>r.dim[d[0]]=avg(D.bat.filter(b=>b[2]===d[0]).map(b=>b[0])));
+ r.B=r.tot.m==null?null:(r.tot.m>=3.02?1:0);
+ const dm=DIMS.map(d=>r.dim[d[0]].m);
+ r.mck=dm.every(x=>x!=null)?dm.reduce((a,b)=>a+b,0)/4:null;
+ r.core=dm[0]==null||dm[1]==null?null:(dm[0]>=3.31&&dm[1]>=3.10?1:0);
+ r.ev=EVS.map(e=>eLev(e[0]));
+ const nums=r.ev.filter(x=>typeof x==='number');
+ r.E=nums.length?Math.max(...nums):null;
+ r.A4=A.C01==null?null:A.C01+0.5*(A.C02||0);
+ r.Pabs=A.C05==null?null:10*A.C05;
+ r.Prel=A.C05==null||!A.C04?null:Math.min(2,Math.max(0.25,A.C05/A.C04));
+ r.int=A.C06==null?null:(A.C06>=4?1:0);
+ r.y0=A.R00===3?{m:null,n:0}:avg(['R02','R03','R04','R05']);
+ r.y1=avg(['R07','R08','R09','R10']);
+ r.y2=r.s4;
+ r.k=k10();
+ r.secs=S.src==='r17'?0:Object.values(S.t).reduce((x,y)=>x+y,0);
+ return r;
+}
+function lab(id){const v=ans()[id];if(v==null)return '—';const q=IT[id];if(!q)return fa(v);if(q.t==='c')return esc(q.o[v-1]??'');if(q.t==='n')return fa(v)+' '+q.u;return fa(v)}
+const tbl=(h,rows)=>`<div class="scroll"><table class="stack"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const H4=['نماد','از کجا','مقدار','در فرمول'];
+const pc=x=>(x-1)/4*100;
+const tint=(v,op)=>op>=1?`var(${v})`:`color-mix(in srgb,var(${v}) ${Math.round(op*100)}%,var(--bg))`;
+const zones=(o,r,op)=>[[(o-1)/4,'--good'],[(r-o)/4,'--warn'],[(5-r)/4,'--crit']].map(([w,c])=>`<i style="flex:${(w*100).toFixed(2)};background:${tint(c,op)}"></i>`).join('');
+const evLab=x=>x==='na'?'ترجیح به پاسخ ندادن':x==null?'بی‌پاسخ':`${fa(x)} · ${EL[x]}`;
+const sec=s=>s<1?'—':s<60?`${fa(Math.round(s))} ثانیه`:`${fa(s/60,1)} دقیقه`;
+const yn=(v,yes,no)=>v==null?'<span class="no">نامعلوم</span>':v?`<span class="yes">${yes}</span>`:`<span class="no">${no}</span>`;
+function vRes(){
+ const r=calc(),A=ans(),smp=S.src==='r17',t=r.tot.m,tb=band(t,2.59,3.02),b12=band(r.s12.m,2.54,2.96),who=smp?'پاسخ‌گوی ۱۷':'تو';
+ const bLine=t==null?'':tb==='r'?`نمره از مرز ۳٫۰۲ بالاتر است، پس در نرخ فرسودگی «نبض» شمرده می‌شود: ${m('B = 1')}.`:tb==='o'?`نمره بین ۲٫۵۹ و ۳٫۰۱ است: در معرض خطر، اما در نرخ اصلی شمرده نمی‌شود: ${m('B = 0')}.`:`نمره زیر ۲٫۵۹ است: کم‌خطر، ${m('B = 0')}.`;
+ const ticks=[[1,'۱','none'],[2.59,'۲٫۵۹','translateX(50%)'],[3.02,'۳٫۰۲','translateX(50%)'],[5,'۵','translateX(100%)']].map(([x,l,tf])=>`<span style="inset-inline-start:${pc(x)}%;transform:${tf}">${l}</span>`).join('');
+ const smpBox=smp?`<div class="smp"><p><b>این نتیجه‌ی پاسخ‌گوی فرضی ۱۷ از گام ۱ راهنماست، نه پاسخ تو.</b> گویه‌های BAT، غیبت، کارایی خود، قصد ترک، مقصد، مواجهه، BAT4 نوروز و K10 همان عددهای راهنماست و بقیه‌ی پاسخ‌ها نمونه‌اند.</p><p class="note">راهنما می‌گوید: کل ۳٫۰۴ قرمز، BAT-12 ۳٫۰۸، خستگی ۳٫۵۰، فاصله‌ی ذهنی ۲٫۸۰، آسیب شناختی ۳٫۰۰، آسیب هیجانی ۲٫۶۰، K10 ۲۷ و E برابر ۲.</p><button type="button" class="btn g" id="mine">بازگشت به پرسشنامه‌ی خودم</button></div>`:'';
+ const hero=t==null?`<section id="r-top"><p class="kick">نتیجه‌ی آزمایشی</p><h1>هنوز پاسخی به گویه‌های BAT ثبت نشده</h1><p class="lead">برای دیدن نمره، بلوک ۱ را پر کن.</p><div class="acts"><button type="button" class="btn" id="rev1">رفتن به بلوک ۱</button></div></section>`:
+ `<section id="r-top" class="hero"><div><p class="kick">نتیجه‌ی آزمایشی${smp?' · پاسخ‌گوی ۱۷، نمونه':''}</p><h1>نمره‌ی BAT-23 ${smp?'':'تو '}در محدوده‌ی ${BN[tb][0]} است</h1><p class="big">${fa(t,2)}</p>
+ <div class="scale" role="img" aria-label="نمره‌ی ${fa(t,2)} روی مقیاس ۱ تا ۵: ${BN[tb][0]}، ${BN[tb][1]}"><div class="zones">${zones(2.59,3.02,1)}</div><b class="mk" style="inset-inline-start:${pc(t)}%"></b><div class="ticks">${ticks}</div></div>
+ <p class="lead">${bLine}</p><p class="note">مرز ایرانی هنوز ساخته نشده. این عدد یعنی بالاتر یا پایین‌تر از مرز BAT در هلند، بلژیک و فنلاند، نه تشخیص بالینی.${r.tot.n<23?` نمره بر پایه‌ی ${fa(r.tot.n)} از ۲۳ گویه است.`:''}</p></div>
+ <div class="stats"><div class="stat"><p>BAT-12</p><b>${fa(r.s12.m,2)}</b><small>${b12?BN[b12][0]+'، مرز قرمز ۲٫۹۶':'—'}</small></div><div class="stat"><p>BAT4</p><b>${fa(r.s4.m,2)}</b><small>بدون مرز، فقط برای گروه</small></div><div class="stat"><p>K10</p><b>${r.k.n?fa(r.k.s):'—'}</b><small>${r.k.n===10?k10b(r.k.s):r.k.n?`${fa(r.k.n)} از ۱۰ گویه`:'بی‌پاسخ'}</small></div><div class="stat"><p>مواجهه، E</p><b>${r.E==null?'—':fa(r.E)}</b><small>${r.E==null?'بی‌پاسخ':EL[r.E]}</small></div></div></section>`;
+ const care=r.k.n===10&&r.k.s>=30?help(`نمره‌ی K10 ${who} ${fa(r.k.s)} است، در بازه‌ی «خیلی بالا». در پیمایش واقعی همین‌جا صفحه‌ی ارجاع برجسته می‌شود. اگر این روزها حالت خوب نیست، با این خط‌ها می‌شود حرف زد:`):'';
+ const dims=`<section id="r-dims"><h2>چهار بُعد</h2><p class="note">هر بُعد مرز خودش را دارد. خط سیاه نمره است.</p>${DIMS.map(d=>{const o=r.dim[d[0]],b=band(o.m,d[2],d[3]);return `<div class="d"><span><b>${d[1]}</b> <span class="note">نارنجی از ${fa(d[2],2)}، قرمز از ${fa(d[3],2)}</span></span><span>${fa(o.m,2)} · ${b?BN[b][0]:'—'}</span><div class="z" role="img" aria-label="${d[1]}: ${fa(o.m,2)}، ${b?BN[b][0]:'بی‌پاسخ'}">${zones(d[2],d[3],.4)}${o.m==null?'':`<b style="inset-inline-start:${pc(o.m)}%"></b>`}</div></div>`}).join('')}<p class="note">آلفای «فاصله‌ی ذهنی» در نسخه‌ی فارسی ۰٫۴۵ است. این بُعد را با احتیاط بخوان.</p></section>`;
+ const rl=[['قاعده‌ی اصلی: BAT-23 قرمز','۳٫۰۲ و بالاتر',r.B],['در معرض خطر: BAT-23 نارنجی یا قرمز','۲٫۵۹ و بالاتر',t==null?null:+(t>=2.59)],['BAT-12 قرمز','۲٫۹۶ و بالاتر',r.s12.m==null?null:+(r.s12.m>=2.96)],['فرسودگی هسته‌ای','خستگی از ۳٫۳۱ و فاصله‌ی ذهنی از ۳٫۱۰، هر دو با هم',r.core],['قاعده‌ی مک‌کینزی','میانگین چهار بُعد بالای ۳؛ این‌جا '+fa(r.mck,2),r.mck==null?null:+(r.mck>3)]];
+ const rules=`<section id="r-rules"><h2>قاعده‌ی شمارش، عدد را عوض می‌کند</h2><p class="note">نرخ اصلی فقط با قاعده‌ی اول ساخته می‌شود (پیشنهاد راهنما، تا تصمیم کمیته‌ی روش). بقیه کنار آن گزارش می‌شوند.</p><div class="rules">${rl.map(x=>`<div><span>${x[0]}<br><small>${x[1]}</small></span>${yn(x[2],'شمرده می‌شود','شمرده نمی‌شود')}</div>`).join('')}</div></section>`;
+ const nx=XC.filter(c=>A[c]!=null).length;
+ const fP=`<h3>۴.۱ نرخ فرسودگی، p</h3><div class="f">S<sub>i</sub> = (1/23) Σ<sub>k</sub> x<sub>ik</sub> &nbsp;&nbsp;·&nbsp;&nbsp; B<sub>i</sub> = 1[S<sub>i</sub> ≥ 3.02] &nbsp;&nbsp;·&nbsp;&nbsp; p̂ = Σ w<sub>i</sub>B<sub>i</sub> / Σ w<sub>i</sub></div>${tbl(H4,[
+  [m('S<sub>i</sub>'),'میانگین B01 تا B23',`${fa(t,2)}${r.tot.n<23?` (${fa(r.tot.n)} از ۲۳)`:''}`,'نمره‌ی کل فرد'],
+  [m('B<sub>i</sub>'),m('S<sub>i</sub> ≥ 3.02'),r.B==null?'—':fa(r.B),r.B===1?'در صورت و مخرج p̂ شمرده می‌شود':'فقط در مخرج p̂ می‌آید'],
+  [m('g'),'D04 و D05',`${lab('D04')} · ${lab('D05')}`,'گروه برای وزن‌دهی'],
+  [m('w<sub>i</sub>'),'H02 از فرم شرکت','پس از میدان',m('w = N<sub>g</sub> / n<sub>g</sub>')]])}`;
+ const fC=`<h3>۴.۲ هزینه‌ی کارفرما، C</h3><div class="f">C<sup>month</sup> = Σ<sub>g</sub> N<sub>g</sub> p<sub>g</sub> [ ΔA<sub>g</sub>/d + 12·ΔP<sub>g</sub> + ΔT<sub>g</sub>·R<sub>g</sub> ]</div>${tbl(H4,[
+  [m('A<sub>i</sub>'),'C01 + ۰٫۵ × C02',r.A4==null?'—':`${fa(r.A4,1)} روز در ۴ هفته`,`سالانه با ضریب ${m('k')} (هنوز باز)؛ ورودی ${m('ΔA')}`],
+  ['روز کاری هفته','C03',lab('C03'),'تبدیل روز به سال'],
+  [m('P<sub>i</sub>'),'۱۰ × C05',r.Pabs==null?'—':`${fa(r.Pabs)}٪`,`ورودی ${m('ΔP')}`],
+  ['کارایی نسبی','C05 ÷ C04',fa(r.Prel,2),'تحلیل حساسیت، بازه‌ی ۰٫۲۵ تا ۲'],
+  ['قصد جدی ترک','C06',r.int==null?'—':`${r.int?'بله':'خیر'} (${lab('C06')})`,r.B==null?`ورودی ${m('RR<sub>T</sub>')}`:`سهم قصد جدی در گروه ${r.B?'فرسوده، صورت':'غیرفرسوده، مخرج'} ${m('RR<sub>T</sub>')}`],
+  ['مقصد','C07',lab('C07'),`${m('R')} به تفکیک مقصد`],
+  [m('ΔA, ΔP, ΔT'),'میانگین فرسوده منهای غیرفرسوده','از همه‌ی پاسخ‌گوها','یک نفر به‌تنهایی Δ ندارد'],
+  [m('d, R, T<sub>c</sub>'),'H06، H07 تا H09، H04','از فرم شرکت','بخش «هزینه‌ی شرکت» در پایین']])}`;
+ const fA=`<h3>۴.۳ سهم جنگ و سوگ جمعی، AF</h3><div class="f">logit P(B<sub>i</sub>=1) = β<sub>0</sub> + β<sub>1</sub>·1[E<sub>i</sub>=1] + β<sub>2</sub>·1[E<sub>i</sub>=2] + γᵀX<sub>i</sub> &nbsp;&nbsp;·&nbsp;&nbsp; AF = (p̂<sub>obs</sub> − p̂<sub>0</sub>) / p̂<sub>obs</sub></div>${tbl(H4,[
+  [m('E<sub>i</sub>'),'E01 تا E09 در هر سه رویداد',r.E==null?'—':`${fa(r.E)} · ${EL[r.E]}`,'سطح مواجهه در مدل لجستیک'],
+  ...EVS.map(([k,n],i)=>[n,'همان قاعده، برای هر رویداد جدا',evLab(r.ev[i]),'تحلیل رویداد به رویداد']),
+  [m('X<sub>i</sub>'),'J، X، S و D',`${fa(nx)} از ۲۴ پاسخ`,'متغیرهای کنترل، فهرست پایین'],
+  [m('P̂(E<sub>i</sub>, X<sub>i</sub>)'),'مدل برازش‌شده روی همه','پس از میدان',`سهم در ${m('p̂<sub>obs</sub>')}`],
+  [m('P̂(0, X<sub>i</sub>)'),`همان مدل با ${m('E = 0')}`,'پس از میدان',`سهم در ${m('p̂<sub>0</sub>')}`],
+  ['K10','K01 تا K10',r.k.n?`${fa(r.k.s)}${r.k.n<10?` (${fa(r.k.n)} از ۱۰)`:` · ${k10b(r.k.s)}`}`:'—','در مدل اصلی نیست؛ تحلیل حساسیت و ارجاع']])}
+  <div class="ctl">${XC.map(c=>`<div><span class="code">${c}</span>${XS[c]}: <b>${lab(c)}</b>${c==='J01'&&A.J01!=null&&A.J01>=48?' · بالای ۴۸':''}</div>`).join('')}</div>`;
+ const y=[r.y0,r.y1,r.y2],dd=r.y2.m!=null&&r.y0.m!=null?r.y2.m-r.y0.m:null,od=ordr();
+ const dLine=dd==null?'برای دیدن تغییر، پاسخ هر دو زمان لازم است.':`از نوروز ۱۴۰۴ تا امروز، میانگین BAT4 ${dd>0?'بدتر شده':dd<0?'بهتر شده':'تغییری نکرده'}: ${m((dd>0?'+':dd<0?'−':'')+fa(Math.abs(dd),2))}. مدل این تغییر را به ${m('τ')} (تغییری که همه دیده‌اند) و ${r.E>0?m(r.E===1?'θ<sub>1</sub>':'θ<sub>2</sub>')+' (تغییر اضافه‌ی گروه مواجهه)':'هیچ θ، چون E برابر صفر است'} تقسیم می‌کند.`;
+ const cdc=v=>v==null?'—':v>=4?'بله':'خیر';
+ const fT=`<h3>۴.۴ تغییر در زمان، θ</h3><div class="f">Y<sub>it</sub> = α<sub>i</sub> + τ<sub>t</sub> + θ<sub>1</sub>(post<sub>t</sub>·1[E<sub>i</sub>=1]) + θ<sub>2</sub>(post<sub>t</sub>·1[E<sub>i</sub>=2]) + ε<sub>it</sub></div>
+  <div class="yc" role="img" aria-label="میانگین BAT4 در سه زمان: ${y.map(o=>fa(o.m,2)).join('، ')}">${y.map(o=>`<div><b>${fa(o.m,2)}</b><i style="height:${o.m==null?0:Math.max(3,(o.m-1)/4*140)}px"></i></div>`).join('')}</div>
+  <div class="ycl"><span>نوروز ۱۴۰۴، t0</span><span>یک ماه پس از آخرین رویداد، t1</span><span>اکنون، t2</span></div>
+  <p class="lead" style="margin-top:12px">${dLine}</p>
+  <p class="note">Y میانگین چهار گویه‌ی BAT4 است (B01، B09، B17، B23). نسخه‌ی ترتیب: ${od==='B'?'B، اول نقطه‌ی دوم و بعد نوروز':'A، اول نوروز و بعد نقطه‌ی دوم'}.${A.R00===3?' چون حوالی نوروز ۱۴۰۴ شاغل نبوده، t0 پرسیده نشد.':''}</p>
+  ${tbl(['زمان','سؤال','پاسخ','اغلب یا خیلی اغلب؟'],[['نوروز ۱۴۰۴','R01',lab('R01'),cdc(A.R01)],['یک ماه پس از آخرین رویداد','R06',lab('R06'),cdc(A.R06)],['اکنون','T01',lab('T01'),cdc(A.T01)]])}
+  <p class="note">گویه‌ی روند جدا تحلیل می‌شود: «اغلب» و «خیلی اغلب» فرسوده شمرده می‌شود، همان قاعده‌ی CDC.</p>`;
+ const form=`<section id="r-f"><h2>ردیف داده در چهار فرمول</h2><p class="lead">هر عدد فرمول از یک سؤال مشخص می‌آید. ستون «مقدار» همان چیزی است که از ${smp?'پاسخ‌گوی ۱۷':'تو'} به داده می‌رود.</p>${fP}${fC}${fA}${fT}</section>`;
+ const CI=[['p','نرخ فرسودگی، p','درصد'],['dA','ΔA، غیبت اضافه','روز در سال'],['dP','ΔP، افت کارایی','درصد'],['RR','RR_T، نسبت قصد جدی ترک','برابر'],['p0','p̂₀، نرخ بدون مواجهه‌ی اضافه','درصد، از مدل']];
+ const CF=[['N','H01، تعداد کارکنان','نفر'],['H04','H04، ترک داوطلبانه در ۱۲ ماه','نفر'],['d','d، روز کاری در ماه (از H06)','روز'],['H07','H07، زمان پر کردن جایگاه','روز'],['H08','H08، هزینه‌ی مستقیم جذب','ماه حقوق'],['H09','H09، رسیدن به بهره‌وری کامل','ماه']];
+ const inp=([k,l,u])=>`<label><span>${l}<small>${u}</small></span><input id="co-${k}" data-co="${k}" inputmode="decimal" autocomplete="off" value="${fa(S.co[k])}"></label>`;
+ const co=`<section id="r-co"><h2>از ردیف ${who} تا هزینه‌ی شرکت</h2><p class="lead">یک نفر به‌تنهایی Δ ندارد. Δها از مقایسه‌ی فرسوده‌ها و غیرفرسوده‌ها در کل شرکت می‌آیند و بقیه از فرم شرکت. ${r.B===1?`${who} با ${m('B = 1')} یکی از ${m('N × p')} نفری است که این هزینه را می‌سازند.`:r.B===0?`${who} با ${m('B = 0')} در گروه مقایسه است و در ساختن Δها می‌آید.`:''}</p>
+  <p class="note">عددهای پیش‌فرض، شرکت فرضی «الف» در گام ۲ راهنماست. هر عدد را عوض کن تا جابه‌جایی هزینه را ببینی.</p>
+  <div class="cog"><fieldset><legend>از پیمایش کارکنان</legend>${CI.map(inp).join('')}</fieldset><fieldset><legend>از فرم شرکت</legend>${CF.map(inp).join('')}</fieldset></div>
+  <div class="coout" aria-live="polite"><p class="note">هزینه‌ی سالانه‌ی فرسودگی برای این شرکت</p><p class="big2"><span id="o-C">—</span> ماه حقوق</p><p id="o-s"></p><div class="seg" id="o-seg"></div><div class="leg"><span style="--c:var(--s1)">غیبت، ΔA ÷ d</span><span style="--c:var(--s2)">افت کارایی، ۱۲ × ΔP</span><span style="--c:var(--s3)">ترک کار، ΔT × R</span></div><p id="o-af"></p><div class="f" id="o-f"></div></div></section>`;
+ const tt=Object.values(S.t);const mx=Math.max(1,...tt);
+ const time=`<section id="r-time"><h2>زمان پاسخ</h2>${smp?'<p class="lead">برای پاسخ‌گوی نمونه زمانی ثبت نمی‌شود.</p>':`<p class="lead">روی هم ${r.secs<1?'—':sec(r.secs)} زمان فعال.</p>${BL.slice(1).map((b,i)=>`<div class="tb"><span>${fa(i+1)}. ${MAP[i][0]}</span><span class="t"><i style="width:${((S.t[i+1]||0)/mx*100).toFixed(1)}%"></i></span><span>${sec(S.t[i+1]||0)}</span></div>`).join('')}<p class="note">فقط وقتی شمرده می‌شود که صفحه باز بوده و در ۹۰ ثانیه‌ی آخر با آن کار شده است. پیش‌آزمون با همین عدد تصمیم می‌گیرد کدام ماژول کوتاه شود.</p>`}</section>`;
+ const data=`<section id="r-data"><h2>ردیف داده</h2><p class="lead">همه‌ی پاسخ‌ها و عددهای ساخته‌شده، در یک ردیف CSV با کد سؤال‌ها، برای چسباندن در شیت.</p><div class="acts"><button type="button" class="btn" id="copy">کپی ردیف داده (CSV)</button>${smp?'':'<button type="button" class="btn g" id="rev">بازبینی پاسخ‌ها</button><button type="button" class="btn g" id="rst">شروع دوباره</button>'}</div><p class="note" id="cpm" role="status"></p><textarea id="cpt" hidden readonly aria-label="ردیف داده"></textarea><div class="pnl" id="rstc" hidden><p>همه‌ی پاسخ‌ها و زمان‌ها پاک شود؟</p><div class="acts"><button type="button" class="btn" id="rsty">پاک کن</button><button type="button" class="btn g" id="rstn">نه</button></div></div>${help('خط‌های حمایتی، برای همه:')}<p class="note">متن سؤال‌ها، مرزها و فرمول‌ها از «راهنمای پرسشنامه و فرمول‌های BAT» آمده است.</p></section>`;
+ const links=`<nav class="links" aria-label="بخش‌ها"><a href="#r-dims">ابعاد</a><a href="#r-rules">قاعده‌ها</a><a href="#r-f">فرمول‌ها</a><a href="#r-co">هزینه‌ی شرکت</a><a href="#r-time">زمان</a><a href="#r-data">داده</a></nav>`;
+ return `<div class="res">${smpBox}${hero}${care}${t==null?'':links+dims+rules}${form}${co}${time}${data}</div>`;
+}
+function upCo(){
+ const c=S.co,p=c.p/100,p0=c.p0/100,dP=c.dP/100;
+ const Tc=c.N>0?c.H04/c.N:NaN,Tnb=Tc/(1+p*(c.RR-1)),dT=Tnb*(c.RR-1),R=c.H08+0.5*(c.H07/30)+0.5*c.H09;
+ const a=c.d>0?c.dA/c.d:NaN,b=12*dP,e=dT*R,per=a+b+e,nb=c.N*p,C=nb*per,AF=p>0?(p-p0)/p:NaN;
+ const ok=[a,b,e,C].every(Number.isFinite);
+ $('#o-C').textContent=ok?fa(Math.round(C)):'—';
+ $('#o-s').innerHTML=ok?`یعنی حقوق سالانه‌ی حدود <b>${fa(C/12,1)}</b> نفر: <b>${fa(Math.round(nb))}</b> نفر فرسوده، هر کدام <b>${fa(per,2)}</b> ماه حقوق در سال.`:'یکی از عددها معتبر نیست.';
+ const parts=[[a,'--s1'],[b,'--s2'],[e,'--s3']];
+ $('#o-seg').innerHTML=ok&&per>0?parts.map(([v,cc])=>v>0?`<i style="flex:${v};background:var(${cc})" title="${fa(v,2)} ماه">${v/per>=.14?fa(v,2):''}</i>`:'').join(''):'';
+ $('#o-af').innerHTML=ok&&Number.isFinite(AF)?`${m('AF = (p − p̂<sub>0</sub>) / p')} = <b>${fa(AF*100,0)}٪</b>؛ یعنی حدود <b>${fa(Math.round(AF*C))}</b> ماه از این هزینه به مواجهه‌ی اضافه برمی‌گردد.`:'';
+ const f3=v=>Number.isFinite(v)?v.toFixed(3):'—';
+ $('#o-f').innerHTML=`T<sub>c</sub> = H04/N = ${f3(Tc)} &nbsp;·&nbsp; T<sub>nb</sub> = T<sub>c</sub>/(1 + p(RR<sub>T</sub> − 1)) = ${f3(Tnb)} &nbsp;·&nbsp; ΔT = T<sub>nb</sub>(RR<sub>T</sub> − 1) = ${f3(dT)} &nbsp;·&nbsp; R = H08 + 0.5·H07/30 + 0.5·H09 = ${Number.isFinite(R)?R.toFixed(2):'—'}`;
+}
+function pending(n){const b=BL[n];if(!b)return [];
+ if(b.sp==='ev')return EVS.filter(([k])=>!Object.values(S.ev[k]).some(Boolean)).map(([k])=>'ev-'+k);
+ const qs=b.sp==='rc'?[RC.r00,...(S.a.R00===3?[]:RC.t0),...RC.t1]:b.q;
+ return qs.filter(q=>S.a[q.id]==null).map(q=>'q-'+q.id)}
+function nav(){const f=$('#ft');
+ if(S.scr>=11){f.hidden=true;f.innerHTML='';return}
+ f.hidden=false;
+ if(S.scr===0){f.innerHTML=`<div class="in"><span class="mid">${S.ok?'':'برای شروع، تیک رضایت را بزنید'}</span><button type="button" class="btn" id="go"${S.ok?'':' disabled'}>${Object.keys(S.a).length?'ادامه':'شروع'}</button></div>`;return}
+ const p=pending(S.scr);
+ f.innerHTML=`<div class="in"><button type="button" class="btn g" id="prev">قبلی</button><button type="button" class="mid" id="miss"${p.length?'':' disabled'}>${fa(S.scr)} از ۱۰${p.length?` · ${fa(p.length)} بی‌پاسخ`:' · کامل'}</button><button type="button" class="btn" id="next">${S.scr===10?'پایان':'بعدی'}</button></div>`}
+function k10p(){const el=$('#k10p');if(!el)return;const k=k10();el.innerHTML=k.n===10&&k.s>=30?help('پاسخ‌هایتان نشان می‌دهد این روزها فشار زیادی را تحمل می‌کنید. اگر بخواهید با کسی صحبت کنید، این خط‌ها در دسترس‌اند:'):''}
+let seg=Date.now(),act=Date.now();
+function tick(){const now=Date.now();if(S.src==='self'&&S.scr>=1&&S.scr<=10&&document.visibilityState==='visible'&&now-act<90000){S.t[S.scr]=(S.t[S.scr]||0)+Math.min(now-seg,90000)/1000}seg=now}
+function render(){
+ document.body.dataset.scr=S.scr;
+ $('#pb').style.width=(Math.min(S.scr,11)/11*100).toFixed(1)+'%';
+ $('#main').innerHTML=S.scr===0?vStart():S.scr<=10?vBlock(S.scr):S.scr===11?vEnd():vRes();
+ if(S.scr===8)k10p();
+ if(S.scr===12&&$('#o-C'))upCo();
+ nav();save();scrollTo(0,0);
+}
+function go(n){tick();if(S.scr>=1&&S.scr<=10)S.last=S.scr;S.scr=Math.max(0,Math.min(12,n));render()}
+function pick(id,v,btn){
+ const first=S.a[id]==null;S.a[id]=v;
+ btn.parentElement.querySelectorAll('.o').forEach(o=>o.setAttribute('aria-checked',String(o===btn)));
+ const cur=btn.closest('.q');cur.classList.add('done');
+ if(id==='R00')$('#g-t0')?.classList.toggle('off',v===3);
+ if(S.scr===8)k10p();
+ save();nav();
+ if(first){const nx=[...document.querySelectorAll('#main .q:not(.done)')].find(q=>q.offsetParent&&(cur.compareDocumentPosition(q)&Node.DOCUMENT_POSITION_FOLLOWING));
+  if(nx&&nx.getBoundingClientRect().top>innerHeight*.62)nx.scrollIntoView({behavior:mo(),block:'center'})}
+}
+function setNum(id,v){if(v==null)delete S.a[id];else S.a[id]=v;document.getElementById('q-'+id)?.classList.toggle('done',v!=null);save();nav()}
+function step(id,d){const q=IT[id];let v=S.a[id];v=v==null?q.min:Math.min(q.max,Math.max(q.min,v+d));setNum(id,v);const i=document.getElementById('in-'+id);if(i){i.value=fa(v);i.classList.remove('bad')}}
+function rowPairs(){
+ const r=calc(),A=ans(),E=evs(),cols=[],vals=[];
+ const add=(k,v)=>{cols.push(k);vals.push(v==null||(typeof v==='number'&&!Number.isFinite(v))?null:typeof v==='number'?+v.toFixed(4):v)};
+ add('source',S.src);add('order',ordr()||'');
+ [...D.bat.map(b=>b[0]),'T01','C01','C02','C03','C04','C05','C06','C07','J01','J02','J03','J04','J05','J06','J07','J08','X01','X02','X03','X04','X05','R00','R01','R02','R03','R04','R05','R06','R07','R08','R09','R10'].forEach(k=>add(k,A[k]));
+ EVS.forEach(([k])=>{D.E.forEach(e=>add(e[0]+'_'+k,E[k][e[0]]?1:0));add('none_'+k,E[k].none?1:0);add('na_'+k,E[k].na?1:0)});
+ [...D.K.map(x=>x[0]),'S01','S02','D01','D02','D03','D04','D05','D06','D07','D08','D09'].forEach(k=>add(k,A[k]));
+ DIMS.forEach(d=>add('S_'+d[0],r.dim[d[0]].m));
+ add('S_BAT23',r.tot.m);add('S_BAT12',r.s12.m);add('S_BAT4',r.s4.m);add('B',r.B);add('core',r.core);add('E',r.E);
+ EVS.forEach(([k],i)=>add('E_'+k,typeof r.ev[i]==='number'?r.ev[i]:null));
+ add('A_4w',r.A4);add('P_abs',r.Pabs);add('P_rel',r.Prel);add('intent',r.int);add('Y_t0',r.y0.m);add('Y_t1',r.y1.m);add('Y_t2',r.y2.m);add('K10_sum',r.k.n===10?r.k.s:null);add('secs',S.src==='r17'?null:Math.round(r.secs));
+ for(let i=1;i<=10;i++)add('secs_b'+i,S.src==='r17'?null:Math.round(S.t[i]||0));
+ return [cols,vals];
+}
+function csv(){const [c,v]=rowPairs();return c.join(',')+'\n'+v.map(x=>x==null?'':String(x)).join(',')}
+async function copy(){const t=csv(),msg=$('#cpm');try{await navigator.clipboard.writeText(t);msg.textContent='کپی شد: یک سطر سرستون و یک سطر داده.'}catch(e){const a=$('#cpt');a.hidden=false;a.value=t;a.focus();a.select();msg.textContent='کپی خودکار اجازه نداشت. متن را از کادر زیر کپی کن.'}}
+function reset(){Object.assign(S,{scr:0,ok:false,a:{},ev:{w1:{},w2:{},dy:{}},ord:Math.random()<.5?'A':'B',t:{},src:'self',last:0,co:{...CO0},rid:null,sent:0,sending:false,err:''});render()}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.classList.contains('o')){pick(t.dataset.q,+t.dataset.v,t);return}
+ if(t.classList.contains('st')){step(t.dataset.q,+t.dataset.d);return}
+ switch(t.id){
+  case 'go':if(S.ok)go(S.last||1);break;
+  case 'prev':go(S.scr-1);break;
+  case 'next':go(S.scr+1);break;
+  case 'miss':{const p=pending(S.scr);if(p[0])document.getElementById(p[0])?.scrollIntoView({behavior:mo(),block:'center'});break}
+  case 's17':S.src='r17';go(12);break;
+  case 'mine':S.src='self';go(Object.keys(S.a).length?(S.last||1):0);break;
+  case 'res':go(12);break;
+  case 'send':send();break;
+  case 'back':go(10);break;
+  case 'rev':case 'rev1':go(1);break;
+  case 'copy':copy();break;
+  case 'rst':$('#rstc').hidden=false;break;
+  case 'rstn':$('#rstc').hidden=true;break;
+  case 'rsty':reset();break;
+ }
+});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='ok'){S.ok=t.checked;save();nav();return}
+ if(t.dataset.ev){const k=t.dataset.ev,c=t.dataset.c,s=S.ev[k];s[c]=t.checked;
+  if(t.checked){if(c==='none'||c==='na'){for(const x of Object.keys(s))if(x!==c)s[x]=false}else{s.none=false;s.na=false}}
+  document.querySelectorAll(`[data-ev="${k}"]`).forEach(i=>i.checked=!!s[i.dataset.c]);save();nav()}
+});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.q&&IT[t.dataset.q]){const q=IT[t.dataset.q],s=en(t.value);if(s===''){t.classList.remove('bad');setNum(q.id,null);return}
+  const v=Number(s),ok=Number.isInteger(v)&&v>=q.min&&v<=q.max;t.classList.toggle('bad',!ok);if(ok)setNum(q.id,v);return}
+ if(t.dataset.co){const v=Number(en(t.value));if(t.value.trim()!==''&&Number.isFinite(v)&&v>=0){S.co[t.dataset.co]=v;t.classList.remove('bad');upCo();save()}else t.classList.add('bad')}
+});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.dataset&&t.dataset.q&&IT[t.dataset.q]&&!t.classList.contains('bad')){const v=S.a[t.dataset.q];t.value=v==null?'':fa(v)}});
+for(const x of['pointerdown','keydown','scroll','input'])addEventListener(x,()=>{act=Date.now()},{passive:true,capture:true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')seg=Date.now();else{tick();save()}});
+setInterval(()=>{tick();save()},5000);
+addEventListener('claude:export',e=>{try{const A=ans();e.detail.setRows('#main',Object.keys(IT).map(id=>({'کد':id,'سؤال':IT[id].x,'پاسخ':A[id]==null?'':IT[id].t==='c'?(IT[id].o[A[id]-1]||''):String(A[id])})))}catch(x){}});
+function start(d){const s=d&&d.v===1?d:load();if(s&&s.v===1){Object.assign(S,s);S.co={...CO0,...(s.co||{})}}if(!S.ord)S.ord=Math.random()<.5?'A':'B';S.sending=false;seg=Date.now();render()}
+const HOT=window.claude?.hot;
+HOT?.snapshot?.(()=>S);
+HOT?.ready?HOT.ready(start):start(HOT?.data??{});
+}
+</script>
+</body>
+</html>
