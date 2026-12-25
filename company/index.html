@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e3120b">
+<meta name="robots" content="noindex">
+<title>پرسشنامه‌ی کارکنان نبض، نسخه‌ی شرکتی</title>
+<style>
+@font-face{font-family:Vazirmatn;src:url(../fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#edf2f4);--mute:light-dark(#56636c,#9db0bb);--panel:light-dark(#e3ecf0,#18262d);--rule:light-dark(#d3dde2,#2b3b43);--acc:light-dark(#2e6f8e,#83bedc);--on:light-dark(#ffffff,#0b1820);--red:#e3120b;--good:#0aac23;--warn:#f18a59;--crit:#dc3c3d;--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-padding-bottom:100px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Vazirmatn,Tahoma,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+a{color:var(--acc)}
+.top{max-width:1000px;margin:0 auto;padding:0 max(16px,4vw);display:flex;align-items:flex-start;gap:14px}
+.tab{background:var(--red);color:#fff;font-weight:800;font-size:16px;line-height:1;padding:12px 14px 10px;border-radius:0 0 8px 8px}
+.brand{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.brand b{color:var(--ink)}
+.bar{height:4px;background:var(--panel);margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+main{max-width:760px;margin:0 auto;padding:4px max(16px,4vw) 120px}
+body[data-scr="12"] main{max-width:1000px}
+.kick{margin:28px 0 4px;font-size:14px;color:var(--mute)}
+h1{margin:0 0 14px;font-size:clamp(30px,6.5vw,46px);line-height:1.2;font-weight:800}
+h2{margin:0 0 8px;font-size:clamp(22px,4.6vw,28px);line-height:1.35;font-weight:800}
+h3{margin:24px 0 4px;font-size:19px;line-height:1.4}
+.lead{margin:0 0 10px;font-size:17px}
+.note{font-size:14px;color:var(--mute);margin:6px 0}
+.q{padding:18px 0;border-top:1px solid var(--rule)}
+.qt{margin:0;font-size:17px}
+.code{display:inline-block;margin-inline-end:8px;font-size:13px;font-weight:700;color:var(--acc);unicode-bidi:isolate}
+.opts{display:grid;gap:6px;margin-top:12px}
+.row{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.nums{grid-template-columns:repeat(auto-fill,minmax(40px,1fr))}
+.o{min-height:48px;padding:6px 4px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);font-size:14px;line-height:1.35;cursor:pointer}
+.col .o{text-align:start;padding:9px 14px;font-size:16px}
+.o:hover{border-color:var(--acc)}
+.o[aria-checked=true]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.anch{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:13px;color:var(--mute)}
+.num{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.num input{width:100px;height:48px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);text-align:center;font-size:18px}
+.st{width:48px;height:48px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);font-size:22px;line-height:1;cursor:pointer}
+.unit{font-size:14px;color:var(--mute)}
+.bad{border-color:var(--crit)!important}
+.grp{margin-top:22px}
+.off{display:none}
+.tl{list-style:none;margin:18px 0 14px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tl li{position:relative;padding:24px 4px 0;text-align:center;font-size:13px;line-height:1.45}
+.tl li::before{content:"";position:absolute;top:7px;inset-inline:0;height:2px;background:var(--rule)}
+.tl li::after{content:"";position:absolute;top:1px;inset-inline-start:calc(50% - 7px);width:14px;height:14px;border-radius:50%;border:2px solid var(--acc);background:var(--bg)}
+.tl li.e::after{background:var(--acc)}
+.tl b{display:block;font-size:14px}
+.tl span{color:var(--mute)}
+@media(max-width:560px){.tl{grid-template-columns:minmax(0,1fr)}.tl li{text-align:start;padding:0 0 12px;padding-inline-start:30px}.tl li::before{top:0;bottom:0;inset-inline-start:6px;inset-inline-end:auto;width:2px;height:auto}.tl li::after{top:6px;inset-inline-start:0}.tl b{display:inline;margin-inline-end:8px}}
+.ev{border:0;border-top:1px solid var(--rule);margin:0;padding:18px 0 10px;min-width:0}
+.ev legend{float:inline-start;width:100%;padding:0;margin-bottom:6px;font-weight:800;font-size:18px}
+.ev legend small{margin-inline-start:8px;font-weight:400;font-size:14px;color:var(--mute)}
+.ck{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:9px 6px;border-radius:8px;cursor:pointer;clear:both}
+.ck:hover{background:var(--panel)}
+.ck input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--acc)}
+.ck.x{color:var(--mute)}
+.ok{display:flex;gap:12px;align-items:flex-start;margin:18px 0;padding:14px 16px;border:2px solid var(--acc);border-radius:12px;font-weight:700;cursor:pointer}
+.ok input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--acc)}
+.pnl{background:var(--panel);border-radius:14px;padding:16px 18px;margin:18px 0}
+.pnl p{margin:0 0 8px}
+.lnk{background:none;border:0;padding:8px 0;min-height:44px;color:var(--acc);text-decoration:underline;text-align:start;cursor:pointer}
+.map{display:grid;gap:4px;margin:12px 0 10px}
+.map div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14px}
+.map em{font-style:normal;color:var(--mute);font-size:13px}
+.map .tr{height:10px}
+.map .tr i{display:block;height:100%;border-radius:5px;background:var(--acc)}
+.map .md .tr i{background:color-mix(in srgb,var(--acc) 40%,var(--panel))}
+.help{background:var(--panel);border-radius:14px;padding:16px 18px;margin:18px 0}
+.help p{margin:0 0 6px}
+.help ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px}
+.help a{font-size:26px;font-weight:800;text-decoration:none;margin-inline-end:8px}
+.ft{position:fixed;inset-inline:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--rule);padding:10px max(16px,4vw)}
+.ft[hidden]{display:none}
+.ft .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.mid{flex:1;background:none;border:0;min-height:44px;font-size:14px;color:var(--mute);cursor:pointer}
+.mid:disabled{cursor:default}
+.btn{min-height:48px;padding:0 22px;border:1px solid var(--acc);border-radius:12px;background:var(--acc);color:var(--on);font-weight:700;cursor:pointer}
+.btn.g{background:transparent;color:var(--acc)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.res section{padding:26px 0;border-top:1px solid var(--rule)}
+.res section:first-of-type{border-top:0}
+.links{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px}
+.links a{flex:none;padding:8px 14px;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:14px}
+.smp{background:var(--panel);border-radius:14px;padding:14px 18px;margin:16px 0 0}
+.smp p{margin:0 0 6px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media(min-width:820px){.hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px;align-items:end}}
+.big{margin:0;font-size:clamp(64px,16vw,104px);font-weight:800;line-height:1.05}
+.scale{position:relative;margin:14px 0 4px;padding:14px 0 30px}
+.zones{display:flex;gap:2px;height:12px}
+.zones i,.z i{border-radius:3px}
+.mk{position:absolute;top:4px;width:4px;height:32px;margin-inline-start:-2px;background:var(--ink);border-radius:2px}
+.ticks span{position:absolute;bottom:0;font-size:13px;color:var(--mute);white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--panel);border-radius:12px;padding:12px 14px}
+.stat p{margin:0;font-size:14px;color:var(--mute)}
+.stat b{display:block;font-size:30px;line-height:1.35}
+.stat small{font-size:13px;color:var(--mute)}
+.d{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--rule)}
+.d .z{grid-column:1/-1;position:relative;display:flex;gap:2px;height:10px;margin:10px 0 6px}
+.d .z b{position:absolute;top:-7px;width:4px;height:24px;margin-inline-start:-2px;background:var(--ink);border-radius:2px}
+.rules div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--rule)}
+.rules small{font-size:13px;color:var(--mute)}
+.yes,.no{align-self:start;padding:2px 12px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}
+.yes{background:var(--ink);color:var(--bg)}
+.no{border:1px solid var(--rule);color:var(--mute)}
+.f{direction:ltr;text-align:left;unicode-bidi:isolate;overflow-x:auto;white-space:nowrap;background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0;font:italic 18px/1.7 "Times New Roman",Georgia,serif}
+.m{direction:ltr;unicode-bidi:isolate;font-family:"Times New Roman",Georgia,serif;font-style:italic}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px;border-top:1px solid var(--rule);text-align:start;vertical-align:top}
+th{border-top:0;font-size:13px;font-weight:700;color:var(--mute)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 20px;margin-top:8px;font-size:14px}
+.ctl div{padding:6px 0;border-top:1px solid var(--rule)}
+.yc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;height:180px;border-bottom:2px solid var(--rule);margin-top:14px}
+.yc div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.yc i{display:block;width:min(64px,70%);background:var(--acc);border-radius:4px 4px 0 0}
+.ycl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px;text-align:center;font-size:13px;color:var(--mute)}
+.cog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:12px}
+.cog fieldset{border:0;margin:0;padding:0;min-width:0}
+.cog legend{padding:0;margin-bottom:4px;font-weight:800}
+.cog label{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--rule);font-size:14px}
+.cog small{display:block;font-size:13px;color:var(--mute)}
+.cog input{width:100%;height:44px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);text-align:center;font-size:16px}
+.coout{background:var(--panel);border-radius:16px;padding:18px 20px;margin-top:18px}
+.coout p{margin:0 0 8px}
+.big2{font-size:clamp(40px,9vw,60px);font-weight:800;line-height:1.15}
+.seg{display:flex;gap:2px;height:28px;margin:14px 0 8px}
+.seg i{display:flex;align-items:center;padding-inline-start:6px;border-radius:4px;color:#fff;font-style:normal;font-size:13px;font-weight:700;overflow:hidden;white-space:nowrap}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px;font-size:14px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg span::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--c)}
+.tb{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.tb .t{height:10px;background:var(--panel);border-radius:5px;overflow:hidden}
+.tb .t i{display:block;height:100%;background:var(--acc);border-radius:5px}
+textarea{width:100%;min-height:120px;direction:ltr;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--rule);border-radius:10px;background:var(--bg);padding:10px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* v2 flow */
+.hd{position:sticky;top:0;z-index:6;background:var(--bg)}
+.brand span{color:var(--mute)}
+.kick{margin-top:22px}
+h1:focus{outline:none}
+.opts .o{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;text-align:start;font-size:16px;line-height:1.45;border-radius:12px}
+.opts .o::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--mute);box-sizing:border-box}
+.opts .o[aria-checked=true]::before{border-color:var(--on);background:radial-gradient(circle,var(--on) 0 32%,transparent 38%)}
+.opts.row{grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.opts.row{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.opts.row .o{flex-direction:column;justify-content:center;text-align:center;gap:8px;padding:12px 6px;font-size:14px}}
+.opts.nums{grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}
+.opts.nums .o{justify-content:center;padding:6px 4px;min-height:48px}
+.opts.nums .o::before{display:none}
+.q{scroll-margin:90px}
+.q.miss,.ev.miss{background:color-mix(in srgb,var(--warn) 13%,var(--bg));border-radius:12px;padding-inline:12px;border-top-color:transparent}
+.q.miss .qt::after,.ev.miss legend::after{content:"بی‌پاسخ";display:inline-block;margin-inline-start:8px;padding:0 8px;border-radius:999px;background:var(--warn);color:#1b0d05;font-size:12px;font-weight:700;vertical-align:middle}
+.anchor{background:var(--panel);border-inline-start:4px solid var(--acc);border-radius:10px;padding:12px 16px;margin:14px 0 4px;font-weight:700;font-size:17px}
+.tl li.cur::after{background:var(--ink);border-color:var(--ink)}
+.tl li.cur b{color:var(--acc)}
+.facts{list-style:none;margin:20px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.facts li{background:var(--panel);border-radius:12px;padding:12px 16px}
+.facts b{display:block;font-size:19px;line-height:1.5}
+.facts span{font-size:14px;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0}
+.btn.lg{min-height:56px;padding:0 32px;font-size:18px}
+details.more{margin:22px 0 8px;border-top:1px solid var(--rule)}
+details.more summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--acc);font-weight:700}
+details.more p{margin:0 0 10px;font-size:15px}
+.sums{margin:16px 0}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}
+.sum .lnk{min-height:44px;padding:0 4px}
+.okc{color:var(--ink);font-weight:700;font-size:14px}
+.err{background:color-mix(in srgb,var(--crit) 12%,var(--bg));border-radius:12px;padding:12px 16px;margin:12px 0}
+.mid.wn{color:var(--ink);font-weight:700}
+.ft{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.ft .btn{min-width:96px}
+body[data-at=res] main,body[data-at=done] main{max-width:1000px}
+.res .leg{margin-top:4px}
+.qt{font-weight:600}
+.opts{gap:6px}
+.opts .o{min-height:48px;padding:8px 14px}
+@media(max-width:639px){.opts.row .o,.opts.col .o{min-height:46px}}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ev legend.sr+*{clear:both}
+.opts.nums.n11{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(min-width:640px){.opts.nums.n11{grid-template-columns:repeat(11,minmax(0,1fr))}}
+/* company version */
+.sel{width:100%;min-height:52px;margin-top:12px;padding:8px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.q.done .sel{border-color:var(--acc)}
+.ev legend.sr{float:none;width:1px;margin:0}
+</style>
+</head>
+<body data-at="start">
+<header class="hd">
+<div class="top"><span class="tab">نبض</span><p class="brand"><b>پرسشنامه‌ی نبض، نسخه‌ی شرکتی</b><span id="hs"></span></p></div>
+<div class="bar" aria-hidden="true"><i id="pb"></i></div>
+</header>
+<main id="main"><p class="kick">در حال بارگذاری پرسشنامه…</p><noscript><p class="lead">این پرسشنامه به جاوااسکریپت نیاز دارد.</p></noscript></main>
+<nav class="ft" id="ft" aria-label="رفتن میان صفحه‌ها" hidden></nav>
+<script>
+{
+// نسخه‌ی شرکتی پرسشنامه: ۸۵ سؤال نسخه‌ی اصلی، به‌علاوه‌ی شرکت و صنعت.
+// این صفحه پاسخ را به هیچ نشانی‌ای نمی‌فرستد. نام شرکت‌ها ساختگی است.
+const QV='company-v1';
+const D={"bat":[["B01","هنگام کار، احساس می‌کنم از لحاظ ذهنی به شدت خسته‌ام","EX",true,true],["B02","هنگامی که به کار مشغولم برای انجام هر فعالیتی باید انرژی زیادی صرف کنم","EX",false,false],["B03","پس از یک روز کاری، بازیابی انرژی برایم دشوار است","EX",true,false],["B04","هنگام کار، از لحاظ جسمی احساس خستگی زیادی می‌کنم","EX",true,false],["B05","وقتی صبح از خواب بیدار می‌شوم، انرژی کافی برای شروع یک روز تازه‌ی کاری را ندارم","EX",false,false],["B06","دلم می‌خواهد سر کار فعال باشم اما به نوعی از عهده‌ی آن برنمی‌آیم","EX",false,false],["B07","وقتی همه‌ی نیرویم را سر کار صرف می‌کنم، به سرعت خسته می‌شوم","EX",false,false],["B08","در پایان یک روز کاری، از لحاظ ذهنی به شدت احساس خستگی و بی‌حالی دارم","EX",false,false],["B09","باید خیلی تلاش کنم تا شوق کار کردن را در خود برانگیزم","MD",true,true],["B10","هنگام انجام کار، خیلی به کارم فکر نمی‌کنم و بیشتر به صورت ماشینی و خودکار کار می‌کنم","MD",false,false],["B11","احساس بیزاری شدیدی نسبت به کارم دارم","MD",true,false],["B12","نسبت به انجام کارم بی‌تفاوت هستم","MD",false,false],["B13","نسبت به اینکه دیگران در مورد کار من چه دیدگاهی دارند، احساس بدبینی دارم","MD",true,false],["B14","هنگام کار، برای حفظ تمرکز مشکل دارم","CI",true,false],["B15","هنگام کار، انگار ذهنم قفل می‌شود","CI",false,false],["B16","هنگام کار حواسم پرت می‌شود و فراموشکار می‌شوم","CI",false,false],["B17","وقتی در حال کار هستم، نمی‌توانم دقت و تمرکز داشته باشم","CI",true,true],["B18","در کارم اشتباه می‌کنم چون ذهنم درگیر چیزهای دیگر است","CI",true,false],["B19","سر کار، احساس می‌کنم قادر به کنترل هیجان‌هایم نیستم","EI",true,false],["B20","هنگام کار واکنش‌های هیجانی‌ام آن‌چنان شدید است که انگار خودم نیستم","EI",true,false],["B21","در جریان کار، وقتی کارها آن‌طور که دلم می‌خواهد پیش نمی‌رود، ناراحت یا غمگین می‌شوم","EI",false,false],["B22","سر کار ناراحت یا غمگین می‌شوم بدون اینکه بدانم چرا","EI",false,false],["B23","هنگام کار بدون اینکه بخواهم، بیش از حد نسبت به موضوعی واکنش نشان می‌دهم","EI",true,true]],"t01":["T01","در یک ماه گذشته، چند وقت یک بار در پایان روز احساس کرده‌اید که دیگر توانی برایتان نمانده است؟",["هرگز","به‌ندرت","گاهی","اغلب","خیلی اغلب"]],"C":[["C01","در ۴ هفته‌ی گذشته (۲۸ روز)، چند روز کامل کاری را به دلیل مشکل جسمی یا روانی سر کار نرفتید؟","عدد، ۰ تا ۲۸"],["C02","در همین ۴ هفته، چند روز بخشی از روز کاری را به همین دلیل از دست دادید؟","عدد، ۰ تا ۲۸"],["C03","در یک هفته‌ی عادی، کارفرما انتظار دارد چند روز کار کنید؟","عدد، ۱ تا ۷"],["C04","از ۰ تا ۱۰، عملکرد معمول بیشتر کسانی که شغلی مثل شما دارند چقدر است؟ (۰ = بدترین، ۱۰ = بهترین)","۰ تا ۱۰"],["C05","از ۰ تا ۱۰، عملکرد کلی خودتان را در روزهایی که در ۴ هفته‌ی گذشته کار کردید چقدر می‌دانید؟","۰ تا ۱۰"],["C06","چقدر احتمال دارد در ۱۲ ماه آینده این شرکت را ترک کنید؟","خیلی کم، کم، متوسط، زیاد، خیلی زیاد"],["C07","اگر بروید، به احتمال زیاد کجا می‌روید؟","شرکت دیگری در ایران، کار آزاد، کار یا زندگی بیرون از ایران، کنار گذاشتن کار، نمی‌دانم"]],"J":[["J01","هفته‌ی گذشته روی هم چند ساعت کار کردید؟ (عدد)"],["J02","در ماه گذشته شیفت شب داشته‌اید؟ (بله، خیر)"],["J03","حجم کارم بیشتر از آن است که در زمان معمول تمام شود"],["J04","درباره‌ی اینکه کارم را چطور انجام دهم، حق انتخاب دارم"],["J05","در برابر تلاشم، قدردانی و پاداش منصفانه می‌گیرم"],["J06","وقتی کار سخت می‌شود، مدیر مستقیمم پشتیبانم است"],["J07","در ۱۲ ماه گذشته سر کار تحقیر، آزار یا رفتار توهین‌آمیز دیده‌ام"],["J08","نگرانم در ۱۲ ماه آینده کارم را از دست بدهم"]],"X":[["X01","در ۱۲ ماه گذشته، درآمد خانوار شما چقدر از افزایش هزینه‌های زندگی عقب ماند؟","اصلاً، کمی، تا حدی، زیاد، خیلی زیاد"],["X02","در ۱۲ ماه گذشته برای هزینه‌های ضروری مثل اجاره، خوراک یا درمان مشکل جدی داشته‌اید؟","هرگز، به‌ندرت، گاهی، اغلب"],["X03","کار دوم دارید؟","بله، خیر"],["X04","چقدر احتمال دارد در ۱۲ ماه آینده برای کار یا زندگی از ایران بروید؟","خیلی کم تا خیلی زیاد"],["X05","در یک روز معمول چند ساعت اخبار دنبال می‌کنید؟","کمتر از ۱، ۱ تا ۲، ۲ تا ۴، بیش از ۴"]],"R":[["R00","حوالی نوروز ۱۴۰۴ شاغل بودید؟ (بله در همین شرکت، بله جای دیگر، خیر)"],["R01 تا R05","«حوالی نوروز ۱۴۰۴، پیش از همه‌ی این رویدادها، چقدر…» + متن T01، B01، B09، B17، B23"],["R06 تا R10","«در [نقطه‌ی دوم: حدود یک ماه پس از آخرین رویداد]، چقدر…» + همان پنج متن"]],"E":[["E01","تعطیلی محل کار یا دورکاری اجباری","غیرمستقیم"],["E02","قطع یا اختلال طولانی اینترنت و ارتباطات که روی کارتان اثر گذاشت","غیرمستقیم"],["E03","اختلال جدی در رفت‌وآمد","غیرمستقیم"],["E04","از دست دادن بخشی یا همه‌ی درآمد","غیرمستقیم"],["E05","ترک موقت خانه یا شهر","غیرمستقیم"],["E06","آسیب جسمی به خودتان","مستقیم"],["E07","آسیب جدی یا از دست دادن یکی از نزدیکان (خانواده، دوست، همکار)","مستقیم"],["E08","دیدن مستقیم صحنه‌ی خشونت، انفجار یا آسیب دیدن دیگران","مستقیم"],["E09","آسیب به خانه یا محل کار","مستقیم"]],"K":[["K01","بدون دلیل مشخص احساس خستگی کرده‌اید؟"],["K02","احساس عصبی بودن کرده‌اید؟"],["K03","آن‌قدر عصبی بوده‌اید که هیچ چیز آرامتان نکند؟"],["K04","احساس ناامیدی کرده‌اید؟"],["K05","احساس بی‌قراری کرده‌اید؟"],["K06","آن‌قدر بی‌قرار بوده‌اید که نتوانید آرام بنشینید؟"],["K07","احساس افسردگی کرده‌اید؟"],["K08","احساس کرده‌اید هر کاری برایتان تلاش زیادی می‌خواهد؟"],["K09","آن‌قدر غمگین بوده‌اید که هیچ چیز حالتان را بهتر نکند؟"],["K10","احساس بی‌ارزشی کرده‌اید؟"]],"S":[["S01","کاری که انجام می‌دهم برایم معنا دارد"],["S02","با همکارانم رابطه‌ی حمایتگرانه دارم"]],"D":[["D01","سن",["زیر ۲۵","۲۵ تا ۳۴","۳۵ تا ۴۴","۴۵ تا ۵۴","۵۵ و بالاتر"]],["D02","جنسیت",["زن","مرد","ترجیح می‌دهم نگویم"]],["D03","تحصیلات",["دیپلم و پایین‌تر","کاردانی و کارشناسی","کارشناسی ارشد","دکتری"]],["D04","نقش",["کارشناس","سرپرست یا مدیر میانی","مدیر ارشد"]],["D05","حوزه‌ی کار",["فنی و مهندسی","محصول و طراحی","فروش و بازاریابی","پشتیبانی و عملیات","مالی و اداری و منابع انسانی","سایر"]],["D06","نوع قرارداد",["دائم","موقت یا پروژه‌ای","پاره‌وقت","مشاور یا آزادکار"]],["D07","سابقه در همین شرکت",["کمتر از ۱ سال","۱ تا ۳","۳ تا ۵","بیش از ۵ سال"]],["D08","شیوه‌ی کار",["حضوری","ترکیبی","دورکاری کامل"]],["D09","محل زندگی",["تهران","کرج و حومه","شهر دیگر"]]]};
+const FA='۰۱۲۳۴۵۶۷۸۹';
+const fa=(n,d)=>{if(n==null||Number.isNaN(n))return '—';const s=d==null?String(n):Number(n).toFixed(d);return s.replace(/\d/g,c=>FA[c]).replace('.','٫').replace('-','−')};
+const en=s=>String(s).trim().replace(/[۰-۹]/g,c=>FA.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,]/g,'.');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sp=s=>s.split('، ');
+const strip=s=>s.replace(/\s*\([^)]*\)\s*$/,'');
+const $=s=>document.querySelector(s);
+const SC={bat:['هرگز','به‌ندرت','گاهی','اغلب','همیشه'],ag:['کاملاً مخالفم','مخالفم','نه موافق نه مخالف','موافقم','کاملاً موافقم'],k10:['هیچ‌وقت','کمی از اوقات','گاهی','بیشتر اوقات','همیشه'],lk:['خیلی کم','کم','متوسط','زیاد','خیلی زیاد'],yn:['بله','خیر']};
+const CQ=Object.fromEntries(D.C.map(r=>[r[0],r]));
+const BL=[null,
+ {k:'BAT-23',h:'تجربه‌ی شما از کار',i:'جمله‌های زیر درباره‌ی موقعیت کاری شما و تجربه‌ی شما از آن است. بگویید هر جمله چند وقت یک بار درباره‌ی شما صدق می‌کند.',q:D.bat.map(b=>({id:b[0],t:'c',x:b[1],o:SC.bat}))},
+ {k:'گویه‌ی روند',h:'یک ماه گذشته',q:[{id:'T01',t:'c',x:D.t01[1],o:D.t01[2]}]},
+ {k:'هزینه: غیبت، کارایی، ترک کار',h:'غیبت، کارایی و ماندن',q:[
+  {id:'C01',t:'n',x:CQ.C01[1],min:0,max:28,u:'روز'},
+  {id:'C02',t:'n',x:CQ.C02[1],min:0,max:28,u:'روز'},
+  {id:'C03',t:'g',x:CQ.C03[1],min:1,max:7},
+  {id:'C04',t:'g',x:CQ.C04[1],min:0,max:10,lo:'بدترین',hi:'بهترین'},
+  {id:'C05',t:'g',x:CQ.C05[1],min:0,max:10,lo:'بدترین',hi:'بهترین'},
+  {id:'C06',t:'c',x:CQ.C06[1],o:sp(CQ.C06[2])},
+  {id:'C07',t:'c',x:CQ.C07[1],o:sp(CQ.C07[2])}]},
+ {k:'محرک‌های شغلی',h:'شرایط کار',i:'برای جمله‌های J03 تا J08 بگویید چقدر موافقید.',q:[
+  {id:'J01',t:'n',x:strip(D.J[0][1]),min:0,max:120,u:'ساعت'},
+  {id:'J02',t:'c',x:strip(D.J[1][1]),o:SC.yn},
+  ...D.J.slice(2).map(r=>({id:r[0],t:'c',x:r[1],o:SC.ag}))]},
+ {k:'فشار اقتصادی و بیرونی',h:'فشار اقتصادی',q:D.X.map(r=>({id:r[0],t:'c',x:r[1],o:r[0]==='X04'?SC.lk:sp(r[2])}))},
+ {k:'پرسش سه‌زمانه',h:'سه زمان',sp:'rc'},
+ {k:'مواجهه با جنگ و سوگ جمعی',h:'رویدادهای اخیر',sp:'ev'},
+ {k:'K10',h:'حال این روزها',i:'در ۴ هفته‌ی گذشته، چقدر از اوقات…',q:D.K.map(r=>({id:r[0],t:'c',x:r[1],o:SC.k10}))},
+ {k:'سپرها',h:'معنا و همکاران',i:'بگویید چقدر با هر جمله موافقید.',q:D.S.map(r=>({id:r[0],t:'c',x:r[1],o:SC.ag}))},
+ {k:'اطلاعات زمینه‌ای',h:'درباره‌ی شما',q:D.D.map(r=>({id:r[0],t:'c',x:r[1],o:r[2]}))}];
+const B4=['B01','B09','B17','B23'];
+const BX=Object.fromEntries(D.bat.map(b=>[b[0],b[1]]));
+const T01R='در پایان روز احساس می‌کنم دیگر توانی برایم نمانده است';
+const RC={r00:{id:'R00',t:'c',x:strip(D.R[0][1]),o:['بله در همین شرکت','بله جای دیگر','خیر']},
+ t0:[{id:'R01',t:'c',x:T01R,o:D.t01[2]},...B4.map((b,i)=>({id:['R02','R03','R04','R05'][i],t:'c',x:BX[b],o:SC.bat}))],
+ t1:[{id:'R06',t:'c',x:T01R,o:D.t01[2]},...B4.map((b,i)=>({id:['R07','R08','R09','R10'][i],t:'c',x:BX[b],o:SC.bat}))]};
+const IT={};
+BL.forEach(b=>b&&b.q&&b.q.forEach(q=>IT[q.id]=q));
+IT.G01={id:'G01',t:'s',x:'در کدام شرکت کار می‌کنید؟',o:Array.from({length:15},(_,i)=>'شرکت '+fa(i+1))};
+IT.G02={id:'G02',t:'c',x:'صنعت شرکت شما کدام است؟',o:['تجارت الکترونیک','فین‌تک','هیچ‌کدام از این دو']};
+[RC.r00,...RC.t0,...RC.t1].forEach(q=>IT[q.id]=q);
+const EVS=[['w1','جنگ ۱۲ روزه','خرداد ۱۴۰۴'],['w2','جنگ دوم','تاریخ: باز'],['dy','رویدادهای دی‌ماه','تاریخ: باز']];
+const TL=[['نوروز ۱۴۰۴','پیش از رویدادها',0],['جنگ ۱۲ روزه','خرداد ۱۴۰۴',1],['جنگ دوم','تاریخ: باز',1],['رویدادهای دی‌ماه','تاریخ: باز',1],['یک ماه بعد','نقطه‌ی دوم',0],['اکنون','',0]];
+const DIMS=[['EX','خستگی',3.06,3.31],['MD','فاصله‌ی ذهنی',2.50,3.10],['CI','آسیب شناختی',2.70,3.10],['EI','آسیب هیجانی',2.10,2.90]];
+const BN={g:['سبز','کم‌خطر','--good'],o:['نارنجی','در معرض خطر','--warn'],r:['قرمز','بالاتر از مرز فرسودگی شدید','--crit']};
+const avg=ids=>{const A=S.a,v=ids.map(i=>A[i]).filter(x=>x!=null);return {m:v.length?v.reduce((a,b)=>a+b,0)/v.length:null,n:v.length,of:ids.length}};
+const band=(x,o,r)=>x==null?null:x>=r?'r':x>=o?'o':'g';
+function k10(){const A=S.a,v=D.K.map(r=>A[r[0]]).filter(x=>x!=null);return {s:v.reduce((a,b)=>a+b,0),n:v.length}}
+function calc(){
+ const r={tot:avg(D.bat.map(b=>b[0])),dim:{},k:k10()};
+ DIMS.forEach(d=>r.dim[d[0]]=avg(D.bat.filter(b=>b[2]===d[0]).map(b=>b[0])));
+ return r;
+}
+const pc=x=>(x-1)/4*100;
+const tint=(v,op)=>op>=1?`var(${v})`:`color-mix(in srgb,var(${v}) ${Math.round(op*100)}%,var(--bg))`;
+const zones=(o,r,op)=>[[(o-1)/4,'--good'],[(r-o)/4,'--warn'],[(5-r)/4,'--crit']].map(([w,c])=>`<i style="flex:${(w*100).toFixed(2)};background:${tint(c,op)}"></i>`).join('');
+// یک ردیف داده، فقط پاسخ‌های خام؛ همان ستون‌های فایل CSV
+function rowPairs(){
+ const A=S.a,cols=[],vals=[],add=(k,v)=>{cols.push(k);vals.push(v==null?'':v)};
+ add('order',S.ord);
+ ['G01','G02',...D.bat.map(b=>b[0]),'T01',...ids('C',1,7),...ids('J',1,8),...ids('X',1,5),...ids('R',0,10)].forEach(k=>add(k,A[k]));
+ EVS.forEach(([k])=>{D.E.forEach(e=>add(e[0]+'_'+k,S.ev[k][e[0]]?1:0));add('none_'+k,S.ev[k].none?1:0);add('na_'+k,S.ev[k].na?1:0)});
+ [...ids('K',1,10),'S01','S02',...ids('D',1,9)].forEach(k=>add(k,A[k]));
+ add('secs',Math.round(Object.values(S.t).reduce((x,y)=>x+y,0)));
+ for(let i=1;i<=10;i++)add('secs_b'+i,Math.round(S.t[i]||0));
+ return [cols,vals];
+}
+function download(){
+ const [c,v]=rowPairs(),at=new Date().toLocaleString('sv-SE',{timeZone:'Asia/Tehran'});
+ const t='\ufeff'+['received_at','rid','qv',...c].join(',')+'\n'+[at,S.rid,QV,...v].join(',')+'\n',l=document.createElement('a');
+ l.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));l.download='nabz-'+S.rid.slice(0,8)+'.csv';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),1000);
+}
+const rm=()=>location.hash==='#codes';
+const KEY='nabz-q-company-v1';
+const SEC=['','شرکت شما','تجربه‌ی شما از کار','کار و روزهای کاری','فشار بیرونی','گذشته و رویدادهای اخیر','حال این روزها','درباره‌ی شما'];
+const BATI0='جمله‌های زیر درباره‌ی موقعیت کاری شما و تجربه‌ی شما از آن است. بگویید هر جمله چند وقت یک بار درباره‌ی شما صدق می‌کند.';
+const BATI='هر جمله چند وقت یک بار درباره‌ی شما صدق می‌کند؟';
+const AGI='چقدر با هر جمله موافقید؟';
+const K10I='در ۴ هفته‌ی گذشته، چقدر از اوقات…';
+const ids=(p,a,b)=>Array.from({length:b-a+1},(_,i)=>p+String(a+i).padStart(2,'0'));
+const PG=[
+ {id:'g',b:10,s:1,h:'شرکت شما',i:'شرکت و صنعت فقط برای مقایسه‌ی گروه‌ها ثبت می‌شود.',q:['G01','G02']},
+ {id:'bat1',b:1,s:2,h:'تجربه‌ی شما از کار',i:BATI0,q:ids('B',1,4)},
+ {id:'bat2',b:1,s:2,h:'تجربه‌ی شما از کار',i:BATI,q:ids('B',5,8)},
+ {id:'bat3',b:1,s:2,h:'تجربه‌ی شما از کار',i:BATI,q:ids('B',9,13)},
+ {id:'bat4',b:1,s:2,h:'تجربه‌ی شما از کار',i:BATI,q:ids('B',14,18)},
+ {id:'bat5',b:1,s:2,h:'تجربه‌ی شما از کار',i:BATI,q:ids('B',19,23)},
+ {id:'t01',b:2,s:2,h:'یک ماه گذشته',q:['T01']},
+ {id:'c1',b:3,s:3,h:'روزهای کاری',q:['C01','C02','C03']},
+ {id:'c2',b:3,s:3,h:'کارایی و ماندن',q:['C04','C05','C06','C07']},
+ {id:'j1',b:4,s:3,h:'ساعت کار',q:['J01','J02']},
+ {id:'j2',b:4,s:3,h:'شرایط کار',i:AGI,q:ids('J',3,8)},
+ {id:'x',b:5,s:4,h:'فشار اقتصادی',q:ids('X',1,5)},
+ {id:'r00',b:6,s:5,h:'دو زمان در گذشته',sp:'r00'},
+ {id:'t0',b:6,s:5,h:'حوالی نوروز ۱۴۰۴',sp:'t0'},
+ {id:'t1',b:6,s:5,h:'حدود یک ماه پس از آخرین رویداد',sp:'t1'},
+ {id:'ev-w1',b:7,s:5,sp:'ev',k:'w1'},
+ {id:'ev-w2',b:7,s:5,sp:'ev',k:'w2'},
+ {id:'ev-dy',b:7,s:5,sp:'ev',k:'dy'},
+ {id:'k1',b:8,s:6,h:'حال این روزها',i:K10I,q:ids('K',1,5)},
+ {id:'k2',b:8,s:6,h:'حال این روزها',i:K10I,q:ids('K',6,10)},
+ {id:'s',b:9,s:6,h:'معنا و همکاران',i:AGI,q:['S01','S02']},
+ {id:'d1',b:10,s:7,h:'درباره‌ی شما',i:'این پاسخ‌ها فقط برای مقایسه‌ی گروه‌ها به کار می‌رود و هیچ‌وقت جدا گزارش نمی‌شود.',q:ids('D',1,5)},
+ {id:'d2',b:10,s:7,h:'درباره‌ی شما',q:ids('D',6,9)}];
+const fresh=()=>({v:1,at:'start',pg:null,ok:false,a:{},ev:{w1:{},w2:{},dy:{}},ord:Math.random()<.5?'A':'B',t:{},rid:crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2),warn:null});
+const S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+const mo=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+
+function flow(){const L=PG.filter(p=>!(p.id==='t0'&&S.a.R00===3));
+ if(S.ord==='B'){const a=L.findIndex(p=>p.id==='t0'),b=L.findIndex(p=>p.id==='t1');if(a>=0&&b>=0)[L[a],L[b]]=[L[b],L[a]]}
+ return L}
+function cur(){const L=flow();let p=L.find(x=>x.id===S.pg);if(!p){p=L[0];S.pg=p.id}return p}
+const pq=p=>p.q?p.q.map(id=>IT[id]):p.sp==='r00'?[RC.r00]:p.sp==='t0'?RC.t0:p.sp==='t1'?RC.t1:[];
+const units=p=>p.sp==='ev'?1:pq(p).length;
+const evDone=k=>Object.values(S.ev[k]||{}).some(Boolean);
+function pend(p){if(p.sp==='ev')return evDone(p.k)?[]:['ev-'+p.k];return pq(p).filter(q=>S.a[q.id]==null).map(q=>'q-'+q.id)}
+function tally(L){let t=0,d=0;L.forEach(p=>{const u=units(p);t+=u;d+=u-pend(p).length});return {t,d}}
+const blk=()=>S.at==='p'?cur().b:0;
+
+function vItem(q){
+ const v=S.a[q.id],ms=S.warn===S.pg&&v==null?' miss':'';let c='';
+ if(q.t==='c'){const row=q.o.length<=5&&q.o.every(o=>o.length<=17);
+  c=`<div class="opts ${row?'row':'col'}" style="--n:${q.o.length}" role="radiogroup" aria-labelledby="t-${q.id}">${q.o.map((o,i)=>`<button type="button" class="o" role="radio" aria-checked="${v===i+1}" data-q="${q.id}" data-v="${i+1}"><span>${esc(o)}</span></button>`).join('')}</div>`}
+ else if(q.t==='s')c=`<select class="sel" id="in-${q.id}" data-q="${q.id}" aria-labelledby="t-${q.id}"><option value="">انتخاب کنید</option>${q.o.map((o,i)=>`<option value="${i+1}"${v===i+1?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+ else if(q.t==='g'){const ns=[];for(let n=q.min;n<=q.max;n++)ns.push(n);
+  c=`<div class="opts nums${ns.length>7?' n11':''}" role="radiogroup" aria-labelledby="t-${q.id}">${ns.map(n=>`<button type="button" class="o" role="radio" aria-checked="${v===n}" data-q="${q.id}" data-v="${n}" aria-label="${fa(n)}${n===q.min&&q.lo?'، '+q.lo:n===q.max&&q.hi?'، '+q.hi:''}"><span>${fa(n)}</span></button>`).join('')}</div>${q.lo?`<div class="anch"><span>${fa(q.min)} = ${q.lo}</span><span>${fa(q.max)} = ${q.hi}</span></div>`:''}`}
+ else{c=`<div class="num"><button type="button" class="st" data-q="${q.id}" data-d="-1" aria-label="یکی کمتر">−</button><input id="in-${q.id}" data-q="${q.id}" inputmode="numeric" autocomplete="off" value="${v==null?'':fa(v)}" aria-labelledby="t-${q.id}" placeholder="—"><button type="button" class="st" data-q="${q.id}" data-d="1" aria-label="یکی بیشتر">+</button><span class="unit">${q.u}، ${fa(q.min)} تا ${fa(q.max)}</span></div>`}
+ return `<div class="q${v!=null?' done':''}${ms}" id="q-${q.id}"><p class="qt" id="t-${q.id}">${rm()?`<span class="code">${q.id}</span>`:''}${esc(q.x)}</p>${c}</div>`;
+}
+const vTL=c=>`<ol class="tl" aria-label="تقویم رویدادها">${TL.map((t,i)=>`<li class="${t[2]?'e':''}${i===c?' cur':''}"${i===c?' aria-current="true"':''}><b>${t[0]}</b>${t[1]&&!/باز/.test(t[1])?`<span>${t[1]}</span>`:''}</li>`).join('')}</ol>`;
+const ck=(k,c,t)=>`<label class="ck${c==='none'||c==='na'?' x':''}"><input type="checkbox" id="e-${k}-${c}" data-ev="${k}" data-c="${c}"${S.ev[k][c]?' checked':''}><span>${rm()?`<span class="code">${c}_${k}</span>`:''}${esc(t)}</span></label>`;
+const help=t=>`<aside class="help"><p>${t}</p><ul><li><a href="tel:1480">۱۴۸۰</a>صدای مشاور بهزیستی</li><li><a href="tel:123">۱۲۳</a>اورژانس اجتماعی</li></ul></aside>`;
+const softHelp='<p class="note">اگر یادآوری این روزها برایتان سخت است، می‌توانید سؤال را رد کنید. خط‌های حمایتی ۱۴۸۰ و ۱۲۳ هم در دسترس است.</p>';
+function vPage(p){
+ const L=flow(),inS=L.filter(x=>x.s===p.s),k=inS.indexOf(p)+1;
+ const h=p.sp==='ev'?EVS.find(x=>x[0]===p.k)[1]:p.h;
+ const kick=`<p class="kick">بخش ${fa(p.s)} از ۷${h===SEC[p.s]?'':` · ${SEC[p.s]}`}${inS.length>1?` · صفحه‌ی ${fa(k)} از ${fa(inS.length)}`:''}</p>`;
+ let body='';
+ if(p.sp==='r00')body=`<p class="lead">چند سؤال درباره‌ی حال شما در دو زمان گذشته می‌پرسیم. این تقویم کمک می‌کند آن زمان‌ها را به یاد بیاورید.</p>${vTL(-1)}${vItem(RC.r00)}`;
+ else if(p.sp==='t0')body=`${vTL(0)}<p class="anchor">حوالی نوروز ۱۴۰۴، پیش از همه‌ی این رویدادها، هر جمله چند وقت یک بار درباره‌ی شما صدق می‌کرد؟</p>${RC.t0.map(vItem).join('')}`;
+ else if(p.sp==='t1')body=`${vTL(4)}<p class="anchor">در آن روزها، هر جمله چند وقت یک بار درباره‌ی شما صدق می‌کرد؟</p>${RC.t1.map(vItem).join('')}`;
+ else if(p.sp==='ev'){const e=EVS.find(x=>x[0]===p.k),ti=TL.findIndex(t=>t[0]===e[1]);
+  body=`${vTL(ti)}<p class="lead">در این دوره کدام تجربه‌ها را داشتید؟ هر تعداد که درست است علامت بزنید.</p><fieldset class="ev${S.warn===S.pg&&!evDone(p.k)?' miss':''}" id="ev-${p.k}"><legend class="sr">${e[1]}${!/باز/.test(e[2])?`<small>${e[2]}</small>`:''}</legend>${D.E.map(x=>ck(p.k,x[0],x[1])).join('')}${ck(p.k,'none','هیچ‌کدام')}${ck(p.k,'na','ترجیح می‌دهم پاسخ ندهم')}</fieldset>${softHelp}`}
+ else body=`${p.i?`<p class="lead">${p.i}</p>`:''}${pq(p).map(vItem).join('')}${p.id==='k2'?'<div id="k10p"></div>':''}${p.id==='k1'?softHelp:''}`;
+
+ return `${kick}<h1 tabindex="-1">${h}</h1>${body}`;
+}
+function vStart(){
+ const any=Object.keys(S.a).length>0||Object.values(S.ev).some(o=>Object.values(o).some(Boolean));
+ return `<section class="wel"><p class="kick">نبض نیروی کار ایران · نسخه‌ی شرکتی</p><h1 tabindex="-1">کار این روزها با شما چه می‌کند؟</h1>
+ <p class="lead">این پرسشنامه انرژی، تمرکز و تجربه‌ی شما از کار را در ماه‌های اخیر می‌سنجد. در پایان، نتیجه‌ی خودتان را هم می‌بینید.</p>
+ <ul class="facts"><li><b>۱۰ تا ۱۵ دقیقه</b><span>حدود ۸۰ پرسش کوتاه در ۷ بخش</span></li><li><b>بی‌نام</b><span>نام، ایمیل و IP ثبت نمی‌شود</span></li><li><b>اختیاری</b><span>هر سؤال را می‌توانید رد کنید</span></li></ul>
+ <div class="pnl"><p><b>این نسخه برای کار آزمایشی تحلیل داده است.</b> پاسخ‌ها به هیچ جا فرستاده نمی‌شود و فقط روی همین دستگاه می‌ماند. نام شرکت‌ها ساختگی است.</p>${rm()?'<p>کد هر سؤال کنار متن آن دیده می‌شود. <a href="#">پنهان کردن کدها</a></p>':'<p>برای دیدن کد هر سؤال، <a href="#codes">نمایش کدها</a> را بزنید.</p>'}</div>
+ <label class="ok"><input type="checkbox" id="ok"${S.ok?' checked':''}><span>توضیح را خواندم و با شرکت در پیمایش موافقم.</span></label>
+ <div class="cta"><button type="button" class="btn lg" id="go"${S.ok?'':' disabled'}>${any?'ادامه از همان‌جا':'شروع'}</button>${S.ok?'':'<span class="note">برای شروع، تیک بالا را بزنید.</span>'}</div>
+ ${any?'<p class="note">پاسخ‌های قبلی شما روی همین دستگاه مانده است.</p>':''}
+ <details class="more"><summary>حریم خصوصی و جزئیات</summary>
+ <p>شرکت شما فقط نتیجه‌ی تجمیعی را می‌بیند، نه پاسخ هیچ فردی را. گروه‌های کمتر از ۵ نفر هیچ‌وقت جدا گزارش نمی‌شوند.</p>
+ <p>پاسخ‌ها فقط روی همین دستگاه ذخیره می‌شود. اگر صفحه بسته شد، بعداً از همان‌جا ادامه می‌دهید.</p>
+ <p>زمان صرف‌شده در هر بخش هم ثبت می‌شود تا طول پرسشنامه را بسنجیم.</p>
+ <p>اگر بعضی سؤال‌ها، مثل سؤال‌های جنگ و رویدادهای اخیر، برایتان سخت بود، می‌توانید ردشان کنید. خط‌های حمایتی ۱۴۸۰ (صدای مشاور بهزیستی) و ۱۲۳ (اورژانس اجتماعی) هم در دسترس است.</p></details></section>`;
+}
+function vReview(){
+ const L=flow(),{t,d}=tally(L);
+ const rows=[1,2,3,4,5,6,7].map(s=>{const ps=L.filter(p=>p.s===s),tt=tally(ps),mp=ps.find(p=>pend(p).length);
+  return `<div class="sum"><span><b>${SEC[s]}</b></span><span class="${tt.d===tt.t?'okc':'note'}">${tt.d===tt.t?'✓ کامل':`${fa(tt.t-tt.d)} بی‌پاسخ`}</span><button type="button" class="lnk" data-to="${(mp||ps[0]).id}">${mp?'پاسخ دادن':'دیدن'}</button></div>`}).join('');
+ return `<p class="kick">مرور</p><h1 tabindex="-1">پیش از دیدن نتیجه</h1>
+ <p class="lead">به ${fa(d)} از ${fa(t)} پرسش پاسخ داده‌اید.${d<t?' سؤال‌های بی‌پاسخ اشکالی ندارد؛ اگر خواستید می‌توانید برگردید و پاسخ دهید.':''}</p>
+ <div class="sums">${rows}</div>
+ <div class="cta"><button type="button" class="btn lg" id="res">دیدن نتیجه‌ی من</button><button type="button" class="btn g" id="back">بازگشت</button></div>
+ <p class="note">این نسخه پاسخ‌ها را به هیچ جا نمی‌فرستد.</p>`;
+}
+const DL={EX:'خستگی',MD:'فاصله گرفتن از کار',CI:'دشواری در تمرکز',EI:'دشواری در کنترل احساسات'};
+function vMine(){
+ const r=calc(),t=r.tot.m,tb=band(t,2.59,3.02);
+ const tail=`${r.k.n===10&&r.k.s>=30?help('پاسخ‌هایتان به سؤال‌های «حال این روزها» نشان می‌دهد این روزها فشار زیادی را تحمل می‌کنید. اگر بخواهید با کسی صحبت کنید، این خط‌ها در دسترس‌اند:'):help('خط‌های حمایتی، برای همه:')}
+ <h2>ردیف داده</h2><p class="note">پاسخ‌های شما به شکل یک ردیف، با همان ستون‌هایی که در فایل داده می‌آید.</p>
+ <div class="acts"><button type="button" class="btn" id="dl">دانلود ردیف داده (CSV)</button><button type="button" class="btn g" id="rst">پاک کردن پاسخ‌ها از این دستگاه</button></div><div class="pnl" id="rstc" hidden><p>پاسخ‌هایی که روی این دستگاه مانده پاک شود؟</p><div class="acts"><button type="button" class="btn" id="rsty">پاک کن</button><button type="button" class="btn g" id="rstn">نه</button></div></div>`;
+ if(t==null)return `<p class="kick">نتیجه‌ی شما</p><h1 tabindex="-1">نمره‌ای ساخته نشد</h1><p class="lead">برای ساختن نمره، به سؤال‌های بخش «تجربه‌ی شما از کار» نیاز است.</p>${tail}`;
+ const msg={g:'نمره‌ی شما پایین‌تر از مرز «در معرض خطر» است. همین عادت‌هایی را که انرژی‌تان را نگه می‌دارد حفظ کنید.',o:'نمره‌ی شما در محدوده‌ی «در معرض خطر» است: بالاتر از ۲٫۵۹ و پایین‌تر از مرز فرسودگی شدید، ۳٫۰۲. یعنی فشار کار دارد از توانتان پیشی می‌گیرد. استراحت منظم و گفت‌وگو درباره‌ی حجم کار کمک می‌کند.',r:'نمره‌ی شما از ۳٫۰۲ بالاتر است؛ مرزی که در پژوهش‌های اروپایی برای «فرسودگی شدید» به کار می‌رود. این تشخیص پزشکی نیست، اما ارزش جدی گرفتن دارد. اگر مدتی است این حال را دارید، با یک مشاور یا پزشک صحبت کنید.'}[tb];
+ const ticks=[[1,'۱','none'],[2.59,'۲٫۵۹','translateX(50%)'],[3.02,'۳٫۰۲','translateX(50%)'],[5,'۵','translateX(100%)']].map(([x,l,tf])=>`<span style="inset-inline-start:${pc(x)}%;transform:${tf}">${l}</span>`).join('');
+ const dims=DIMS.map(d=>{const o=r.dim[d[0]],b=band(o.m,d[2],d[3]);return `<div class="d"><span><b>${DL[d[0]]}</b></span><span>${fa(o.m,2)} · ${b?BN[b][1]:'بی‌پاسخ'}</span><div class="z" role="img" aria-label="${DL[d[0]]}: ${fa(o.m,2)}، ${b?BN[b][1]:'بی‌پاسخ'}">${zones(d[2],d[3],.4)}${o.m==null?'':`<b style="inset-inline-start:${pc(o.m)}%"></b>`}</div></div>`}).join('');
+ return `<div class="res"><section><p class="kick">نتیجه‌ی شما</p><h1 tabindex="-1">نمره‌ی فرسودگی شغلی شما در محدوده‌ی ${BN[tb][0]} است</h1><p class="big">${fa(t,2)}</p>
+ <div class="scale" role="img" aria-label="نمره‌ی ${fa(t,2)} روی مقیاس ۱ تا ۵: ${BN[tb][1]}"><div class="zones">${zones(2.59,3.02,1)}</div><b class="mk" style="inset-inline-start:${pc(t)}%"></b><div class="ticks">${ticks}</div></div>
+ <div class="leg"><span style="--c:var(--good)">کم‌خطر</span><span style="--c:var(--warn)">در معرض خطر</span><span style="--c:var(--crit)">فرسودگی شدید</span></div>
+ <p class="lead">${msg}</p><p class="note">مقیاس از ۱ تا ۵ است. این مرزها از هلند، بلژیک و فنلاند آمده و مرز ایرانی هنوز ساخته نشده است.${r.tot.n<23?` نمره بر پایه‌ی ${fa(r.tot.n)} از ۲۳ جمله است.`:''}</p></section>
+ <section><h2>چهار نشانه‌ی فرسودگی</h2><p class="note">خط سیاه نمره‌ی شماست. هر نشانه مرز خودش را دارد.</p>${dims}</section>
+ <section>${tail}</section></div>`;
+}
+function nav(){const f=$('#ft');
+ if(S.at!=='p'){f.hidden=true;f.innerHTML='';return}
+ f.hidden=false;
+ const L=flow(),p=cur(),i=L.indexOf(p),ms=pend(p),w=S.warn===p.id&&ms.length>0,last=i===L.length-1;
+ const st=ms.length?(w?'بی‌پاسخ رد شوید یا پاسخ دهید':`${fa(ms.length)} بی‌پاسخ`):'✓ کامل';
+ f.innerHTML=`<div class="in"><button type="button" class="btn g" id="prev">قبلی</button><button type="button" class="mid${w?' wn':''}" id="miss"${ms.length?'':' disabled'}>${st}</button><button type="button" class="btn" id="next">${w?'رد شدن':last?'مرور':'بعدی'}</button></div>`}
+function head(){
+ const L=flow();let pct=0,hs='';
+ if(S.at==='p'){const p=cur(),i=L.indexOf(p),rest=L.slice(i).reduce((a,x)=>a+pend(x).length*(x.sp==='ev'?20:7),0);pct=i/L.length*100;hs=rest>0?` · حدود ${fa(Math.max(1,Math.ceil(rest/60)))} دقیقه مانده`:' · آخرین قدم‌ها'}
+ else if(S.at!=='start')pct=100;
+ $('#pb').style.width=pct.toFixed(1)+'%';$('#hs').textContent=hs;
+}
+function k10p(){const el=$('#k10p');if(!el)return;const k=k10();el.innerHTML=k.n===10&&k.s>=30?help('پاسخ‌هایتان نشان می‌دهد این روزها فشار زیادی را تحمل می‌کنید. اگر بخواهید با کسی صحبت کنید، این خط‌ها در دسترس‌اند:'):''}
+let seg=Date.now(),act=Date.now(),boot=true;
+function tick(){const now=Date.now(),b=blk();if(b&&document.visibilityState==='visible'&&now-act<90000){S.t[b]=(S.t[b]||0)+Math.min(now-seg,90000)/1000}seg=now}
+function render(){
+ document.body.dataset.at=S.at;
+ $('#main').innerHTML=S.at==='start'?vStart():S.at==='p'?vPage(cur()):S.at==='review'?vReview():vMine();
+ if(S.at==='p'&&S.pg==='k2')k10p();
+ head();nav();save();scrollTo(0,0);
+ if(!boot)$('#main h1')?.focus({preventScroll:true});boot=false;
+}
+function show(at,pg){tick();S.at=at;if(pg)S.pg=pg;S.warn=null;render()}
+function next(){const L=flow(),p=cur(),ms=pend(p);
+ if(ms.length&&S.warn!==p.id){S.warn=p.id;ms.forEach(id=>document.getElementById(id)?.classList.add('miss'));nav();document.getElementById(ms[0])?.scrollIntoView({behavior:mo(),block:'center'});return}
+ const i=L.indexOf(p);if(i<L.length-1)show('p',L[i+1].id);else show('review')}
+function prev(){const L=flow(),i=L.indexOf(cur());if(i>0)show('p',L[i-1].id);else show('start')}
+function pick(id,v,btn){
+ const first=S.a[id]==null;S.a[id]=v;
+ btn.parentElement.querySelectorAll('.o').forEach(o=>o.setAttribute('aria-checked',String(o===btn)));
+ const q=btn.closest('.q');q.classList.add('done');q.classList.remove('miss');
+ if(S.pg==='k2')k10p();
+ save();nav();head();
+ if(first){const nx=[...document.querySelectorAll('#main .q:not(.done)')].find(x=>q.compareDocumentPosition(x)&Node.DOCUMENT_POSITION_FOLLOWING);
+  if(nx){if(nx.getBoundingClientRect().top>innerHeight*.6)nx.scrollIntoView({behavior:mo(),block:'center'})}
+  else if(!pend(cur()).length)$('#next')?.focus({preventScroll:true})}
+}
+function setNum(id,v){if(v==null)delete S.a[id];else S.a[id]=v;const q=document.getElementById('q-'+id);q?.classList.toggle('done',v!=null);if(v!=null)q?.classList.remove('miss');save();nav();head()}
+function step(id,d){const q=IT[id];let v=S.a[id];v=v==null?q.min:Math.min(q.max,Math.max(q.min,v+d));setNum(id,v);const i=document.getElementById('in-'+id);if(i){i.value=fa(v);i.classList.remove('bad')}}
+function reset(){Object.assign(S,fresh());render()}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.classList.contains('o')){pick(t.dataset.q,+t.dataset.v,t);return}
+ if(t.classList.contains('st')){step(t.dataset.q,+t.dataset.d);return}
+ if(t.dataset.to){show('p',t.dataset.to);return}
+ switch(t.id){
+  case 'go':if(S.ok)show('p',S.pg||flow()[0].id);break;
+  case 'prev':prev();break;
+  case 'next':next();break;
+  case 'miss':{const p=pend(cur());if(p[0])document.getElementById(p[0])?.scrollIntoView({behavior:mo(),block:'center'});break}
+  case 'res':show('res');break;
+  case 'back':show('p',flow().at(-1).id);break;
+  case 'dl':download();break;
+  case 'rst':$('#rstc').hidden=false;break;
+  case 'rstn':$('#rstc').hidden=true;break;
+  case 'rsty':reset();break;
+ }
+});
+document.addEventListener('keydown',e=>{const t=e.target;if(!t.classList||!t.classList.contains('o'))return;
+ const k={ArrowDown:1,ArrowLeft:1,ArrowUp:-1,ArrowRight:-1}[e.key];if(!k)return;
+ const os=[...t.parentElement.querySelectorAll('.o')],i=os.indexOf(t),n=os[(i+k+os.length)%os.length];e.preventDefault();n.focus()});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='ok'){S.ok=t.checked;save();render();return}
+ if(t.classList.contains('sel')){setNum(t.dataset.q,t.value?+t.value:null);return}
+ if(t.dataset.ev){const k=t.dataset.ev,c=t.dataset.c,s=S.ev[k];s[c]=t.checked;
+  if(t.checked){if(c==='none'||c==='na'){for(const x of Object.keys(s))if(x!==c)s[x]=false}else{s.none=false;s.na=false}}
+  document.querySelectorAll(`[data-ev="${k}"]`).forEach(i=>i.checked=!!s[i.dataset.c]);
+  if(evDone(k))document.getElementById('ev-'+k)?.classList.remove('miss');save();nav();head()}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.classList.contains('sel'))return;
+ if(t.dataset.q&&IT[t.dataset.q]){const q=IT[t.dataset.q],s=en(t.value);if(s===''){t.classList.remove('bad');setNum(q.id,null);return}
+  const v=Number(s),ok=Number.isInteger(v)&&v>=q.min&&v<=q.max;t.classList.toggle('bad',!ok);if(ok)setNum(q.id,v);return}
+});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.dataset&&t.dataset.q&&IT[t.dataset.q]&&!t.classList.contains('sel')&&!t.classList.contains('bad')){const v=S.a[t.dataset.q];t.value=v==null?'':fa(v)}});
+for(const x of['pointerdown','keydown','scroll','input'])addEventListener(x,()=>{act=Date.now()},{passive:true,capture:true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')seg=Date.now();else{tick();save()}});
+addEventListener('hashchange',()=>render());
+setInterval(()=>{tick();save()},5000);
+(function start(){const s=load();if(s&&s.v===1)Object.assign(S,s);S.warn=null;seg=Date.now();render()})();
+}
+</script>
+</body>
+</html>
